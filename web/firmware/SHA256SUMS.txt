@@ -1,0 +1,3 @@
+196309f555975f6b0ad42c2314842783dfea8e6040965420ee36e9220e5feb6c  al-riyane-deck-cyd-ili9341.bin
+0b4b2d693bfc59d302c1251d92b3f1da27e7c2fdc3742760fbc477caf8e74cd8  al-riyane-deck-cyd-ili9341-inverted.bin
+1591eda92009609b78c6110cebf2daa9554b4ac23e0321f94e45b779d557a9aa  al-riyane-deck-cyd-st7789.bin

@@ -1,0 +1,77 @@
+name: Deploy flash website
+on:
+  workflow_run:
+    workflows: ['Build & test']
+    types: [completed]
+    branches: [main, master]
+  workflow_dispatch:
+    inputs:
+      build_run_id:
+        description: 'ID of a successful Build & test run on main/master'
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    # Never deploy pull-request artifacts or an unsuccessful build.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event != 'pull_request' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      RUN_ID: ${{ github.event.workflow_run.id || inputs.build_run_id }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Validate the source build
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]] || { echo 'Invalid run ID'; exit 1; }
+          gh api "repos/$GH_REPO/actions/runs/$RUN_ID" > run.json
+          python - <<'PY'
+          import json, os
+          run = json.load(open('run.json'))
+          assert run['name'] == 'Build & test', 'Wrong workflow'
+          assert run['conclusion'] == 'success', 'Build did not succeed'
+          assert run['event'] in ('push', 'workflow_dispatch'), 'Untrusted trigger'
+          assert run['head_branch'] in ('main', 'master'), 'Unexpected branch'
+          assert run['head_repository']['full_name'] == os.environ['GH_REPO'], 'Wrong repository'
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-server
+          path: artifact
+          github-token: ${{ github.token }}
+          run-id: ${{ env.RUN_ID }}
+      - name: Extract the compiled website artifact, not repository source
+        run: |
+          python -m zipfile -e artifact/Al-Riyane-Deck-Web-Server.zip site
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root = Path('site/firmware')
+          info = json.loads((root/'build-info.json').read_text())
+          assert info['ready'] is True and info['product'] == 'al-riyane-deck'
+          for item in info['variants']:
+              data = (root/item['image']).read_bytes()
+              assert len(data) == item['bytes'] and hashlib.sha256(data).hexdigest() == item['sha256']
+          assert Path('site/vendor/esp-web-tools/install-button.js').is_file()
+          PY
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Publish the built installer
+        id: deployment
+        uses: actions/deploy-pages@v4

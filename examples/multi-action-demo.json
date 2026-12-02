@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "active_profile": "creator",
+  "profiles": [
+    {
+      "id": "creator",
+      "name": "Creator studio",
+      "buttons": [
+        {
+          "label": "Mic toggle",
+          "icon": "mic",
+          "color": "#7244A3",
+          "bitmap": "",
+          "tap": [
+            {
+              "type": "hotkey",
+              "value": "ctrl+shift+m"
+            }
+          ],
+          "hold": [
+            {
+              "type": "media",
+              "value": "mute"
+            }
+          ]
+        },
+        {
+          "label": "Record",
+          "icon": "record",
+          "color": "#EB4167",
+          "bitmap": "",
+          "tap": [
+            {
+              "type": "hotkey",
+              "value": "ctrl+shift+r"
+            }
+          ],
+          "hold": []
+        },
+        {
+          "label": "Play / pause",
+          "icon": "play",
+          "color": "#916AB0",
+          "bitmap": "",
+          "tap": [
+            {
+              "type": "media",
+              "value": "play_pause"
+            }
+          ],
+          "hold": []
+        },
+        {
+          "label": "Open example",
+          "icon": "browser",
+          "color": "#55318D",
+          "bitmap": "",
+          "tap": [
+            {
+              "type": "hotkey",
+              "value": "ctrl+l"
+            },
+            {
+              "type": "delay",
+              "ms": 150
+            },
+            {
+              "type": "text",
+              "value": "https://example.com"
+            },
+            {
+              "type": "hotkey",
+              "value": "enter"
+            }
+          ],
+          "hold": []
+        },
+        {
+          "label": "Screenshot",
+          "icon": "camera",
+          "color": "#B85A90",
+          "bitmap": "",
+          "tap": [
+            {
+              "type": "hotkey",
+              "value": "win+shift+s"
+            }
+          ],
+          "hold": []
+        },
+        {
+          "label": "Next profile",
+          "icon": "grid",
+          "color": "#3C255F",
+          "bitmap": "",
+          "tap": [
+            {
+              "type": "profile",
+              "value": "focus"
+            }
+          ],
+          "hold": []
+        }
+      ]
+    },
+    {
+      "id": "focus",
+      "name": "Focus mode",
+      "buttons": [
+        {
+          "label": "Copy",
+          "icon": "copy",
+          "color": "#7244A3",
+          "bitmap": "",
+          "tap": [
+            {
+              "type": "hotkey",
+              "value": "ctrl+c"
+            }
+          ],
+          "hold": []
+        },
+        {
+          "label": "Paste",
+          "icon": "folder",
+          "color": "#EB4167",
+          "bitmap": "",
+          "tap": [
+            {
+              "type": "hotkey",
+              "value": "ctrl+v"
+            }
+          ],
+          "hold": []
+        },
+        {
+          "label": "Show desktop",
+          "icon": "monitor",
+          "color": "#916AB0",
+          "bitmap": "",
+          "tap": [
+            {
+              "type": "hotkey",
+              "value": "win+d"
+            }
+          ],
+          "hold": []
+        },
+        {
+          "label": "Volume +",
+          "icon": "volume",
+          "color": "#55318D",
+          "bitmap": "",
+          "tap": [
+            {
+              "type": "media",
+              "value": "volume_up"
+            }
+          ],
+          "hold": []
+        },
+        {
+          "label": "Mute audio",
+          "icon": "mute",
+          "color": "#B85A90",
+          "bitmap": "",
+          "tap": [
+            {
+              "type": "media",
+              "value": "mute"
+            }
+          ],
+          "hold": []
+        },
+        {
+          "label": "Studio",
+          "icon": "grid",
+          "color": "#3C255F",
+          "bitmap": "",
+          "tap": [
+            {
+              "type": "profile",
+              "value": "creator"
+            }
+          ],
+          "hold": []
+        }
+      ]
+    }
+  ],
+  "brightness": 85
+}

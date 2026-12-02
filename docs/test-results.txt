@@ -1,0 +1,246 @@
+Al-Riyane Deck 1.1.0 — executed checks, 2026-12-02
+
++ /opt/pyvenv/bin/python -m compileall -q desktop scripts
++ /opt/pyvenv/bin/python -m unittest discover -s tests -p test_*.py -v
+test_actions_in_order (test_actions.ActionTests.test_actions_in_order) ... ok
+test_cancel_interrupts_delay (test_actions.ActionTests.test_cancel_interrupts_delay) ... ok
+test_dry_run_executes_nothing (test_actions.ActionTests.test_dry_run_executes_nothing) ... ok
+test_profile_switch_emits_event (test_actions.ActionTests.test_profile_switch_emits_event) ... ok
+test_queued_actions_canceled (test_actions.ActionTests.test_queued_actions_canceled) ... ok
+test_submit_copies_actions (test_actions.ActionTests.test_submit_copies_actions) ... ok
+test_windows_input_layout (test_actions.ActionTests.test_windows_input_layout) ... skipped 'Win32 INPUT layout is tested on Windows CI, not Linux.'
+test_invalid_image_never_accepted (test_build.BuildTests.test_invalid_image_never_accepted) ... ok
+test_missing_image_fails (test_build.BuildTests.test_missing_image_fails) ... ok
+test_source_kit_has_no_fake_binaries (test_build.BuildTests.test_source_kit_has_no_fake_binaries) ... ok
+test_app_requires_absolute_exe (test_model.ModelTests.test_app_requires_absolute_exe) ... ok
+test_atomic_round_trip (test_model.ModelTests.test_atomic_round_trip) ... ok
+test_bad_hotkeys_rejected (test_model.ModelTests.test_bad_hotkeys_rejected) ... ok
+test_bitmap_exact_size (test_model.ModelTests.test_bitmap_exact_size) ... ok
+test_brightness_boolean_rejected (test_model.ModelTests.test_brightness_boolean_rejected) ... ok
+test_color_rejected (test_model.ModelTests.test_color_rejected) ... ok
+test_deep_json_rejected_cleanly (test_model.ModelTests.test_deep_json_rejected_cleanly) ... ok
+test_default_has_six_keys (test_model.ModelTests.test_default_has_six_keys) ... ok
+test_delay_limits (test_model.ModelTests.test_delay_limits) ... ok
+test_duplicate_is_independent (test_model.ModelTests.test_duplicate_is_independent) ... ok
+test_duplicate_profile_ids_rejected (test_model.ModelTests.test_duplicate_profile_ids_rejected) ... ok
+test_exe_argv_preserved (test_model.ModelTests.test_exe_argv_preserved) ... ok
+test_extra_keys_removed (test_model.ModelTests.test_extra_keys_removed) ... ok
+test_hotkey_aliases (test_model.ModelTests.test_hotkey_aliases) ... ok
+test_invalid_save_preserves_previous (test_model.ModelTests.test_invalid_save_preserves_previous) ... ok
+test_label_length_and_unicode_rejected (test_model.ModelTests.test_label_length_and_unicode_rejected) ... ok
+test_malformed_profile_target_rejected (test_model.ModelTests.test_malformed_profile_target_rejected) ... ok
+test_missing_schema_rejected (test_model.ModelTests.test_missing_schema_rejected) ... ok
+test_named_plus_supported (test_model.ModelTests.test_named_plus_supported) ... ok
+test_no_actions_sent_to_device (test_model.ModelTests.test_no_actions_sent_to_device) ... ok
+test_oversize_file_rejected (test_model.ModelTests.test_oversize_file_rejected) ... ok
+test_oversized_save_preserves_previous (test_model.ModelTests.test_oversized_save_preserves_previous) ... ok
+test_profile_switch_last_only (test_model.ModelTests.test_profile_switch_last_only) ... ok
+test_schema_boolean_rejected (test_model.ModelTests.test_schema_boolean_rejected) ... ok
+test_sequence_total_delay_limit (test_model.ModelTests.test_sequence_total_delay_limit) ... ok
+test_typed_unicode_allowed (test_model.ModelTests.test_typed_unicode_allowed) ... ok
+test_unknown_icon_rejected (test_model.ModelTests.test_unknown_icon_rejected) ... ok
+test_unknown_profile_target_rejected (test_model.ModelTests.test_unknown_profile_target_rejected) ... ok
+test_url_schemes_restricted (test_model.ModelTests.test_url_schemes_restricted) ... ok
+test_valid_url (test_model.ModelTests.test_valid_url) ... ok
+test_validation_does_not_mutate_input (test_model.ModelTests.test_validation_does_not_mutate_input) ... ok
+test_version_consistency (test_model.ModelTests.test_version_consistency) ... ok
+test_wrong_button_count_rejected (test_model.ModelTests.test_wrong_button_count_rejected) ... ok
+test_encode_limit (test_protocol.ProtocolTests.test_encode_limit) ... ok
+test_encode_roundtrip (test_protocol.ProtocolTests.test_encode_roundtrip) ... ok
+test_fragmented_frame (test_protocol.ProtocolTests.test_fragmented_frame) ... ok
+test_gate_duplicate_and_wrong_profile (test_protocol.ProtocolTests.test_gate_duplicate_and_wrong_profile) ... ok
+test_gate_rejects_invalid_fields (test_protocol.ProtocolTests.test_gate_rejects_invalid_fields) ... ok
+test_invalid_utf8_rejected (test_protocol.ProtocolTests.test_invalid_utf8_rejected) ... ok
+test_multiple_frames_and_boot_noise (test_protocol.ProtocolTests.test_multiple_frames_and_boot_noise) ... ok
+test_new_boot_resets_sequence (test_protocol.ProtocolTests.test_new_boot_resets_sequence) ... ok
+test_no_unbounded_buffer (test_protocol.ProtocolTests.test_no_unbounded_buffer) ... ok
+test_non_objects_rejected (test_protocol.ProtocolTests.test_non_objects_rejected) ... ok
+test_overlong_frame_recovers (test_protocol.ProtocolTests.test_overlong_frame_recovers) ... ok
+test_brand_and_protocol_match (test_release.ReleaseTests.test_brand_and_protocol_match) ... ok
+test_distribution_extraction_limits_files (test_release.ReleaseTests.test_distribution_extraction_limits_files) ... ok
+test_distribution_rejects_links (test_release.ReleaseTests.test_distribution_rejects_links) ... ok
+test_distribution_rejects_traversal (test_release.ReleaseTests.test_distribution_rejects_traversal) ... ok
+test_distribution_requires_license (test_release.ReleaseTests.test_distribution_requires_license) ... ok
+test_each_display_variant_has_a_real_platformio_environment (test_release.ReleaseTests.test_each_display_variant_has_a_real_platformio_environment) ... ok
+test_matching_package_integrity (test_release.ReleaseTests.test_matching_package_integrity) ... ok
+test_source_fingerprint_is_stable_and_tracks_changes (test_release.ReleaseTests.test_source_fingerprint_is_stable_and_tracks_changes) ... ok
+test_source_site_does_not_render_duplicate_unsupported_slots (test_release.ReleaseTests.test_source_site_does_not_render_duplicate_unsupported_slots) ... ok
+test_unbuilt_source_cannot_be_packaged_as_flash_ready (test_release.ReleaseTests.test_unbuilt_source_cannot_be_packaged_as_flash_ready) ... ok
+test_version_agrees_across_components (test_release.ReleaseTests.test_version_agrees_across_components) ... ok
+test_weak_integrity_value_is_rejected (test_release.ReleaseTests.test_weak_integrity_value_is_rejected) ... ok
+test_handshake_config_ack_and_close (test_serial.SerialTests.test_handshake_config_ack_and_close) ... ok
+test_real_posix_serial_read_write (test_serial.SerialTests.test_real_posix_serial_read_write) ... ok
+test_wrong_product_rejected (test_serial.SerialTests.test_wrong_product_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 69 tests in 0.844s
+
+OK (skipped=1)
++ g++ -std=c++11 -Wall -Wextra -Werror tests/firmware_math.cpp -o <project>/.build/firmware-math
++ <project>/.build/firmware-math
+Firmware portable logic: hit testing, affine calibration, degenerate rejection, colors passed.
++ node --check web/app.js
++ node --check web/state.js
++ node --check web/site-config.js
++ node --test tests/web.test.mjs
+TAP version 13
+# Subtest: project Pages repository is inferred
+ok 1 - project Pages repository is inferred
+  ---
+  duration_ms: 0.959761
+  type: 'test'
+  ...
+# Subtest: user Pages root is inferred
+ok 2 - user Pages root is inferred
+  ---
+  duration_ms: 0.179956
+  type: 'test'
+  ...
+# Subtest: custom domains use explicit owner/repo
+ok 3 - custom domains use explicit owner/repo
+  ---
+  duration_ms: 0.090163
+  type: 'test'
+  ...
+# Subtest: script-like repository names are rejected
+ok 4 - script-like repository names are rejected
+  ---
+  duration_ms: 0.077405
+  type: 'test'
+  ...
+# Subtest: unknown domains get no invented GitHub link
+ok 5 - unknown domains get no invented GitHub link
+  ---
+  duration_ms: 0.078936
+  type: 'test'
+  ...
+# Subtest: source-only kit cannot enable flashing
+ok 6 - source-only kit cannot enable flashing
+  ---
+  duration_ms: 0.488243
+  type: 'test'
+  ...
+# Subtest: correct build metadata is accepted
+ok 7 - correct build metadata is accepted
+  ---
+  duration_ms: 0.193677
+  type: 'test'
+  ...
+# Subtest: manifest path traversal is rejected
+ok 8 - manifest path traversal is rejected
+  ---
+  duration_ms: 0.149992
+  type: 'test'
+  ...
+# Subtest: image path traversal is rejected
+ok 9 - image path traversal is rejected
+  ---
+  duration_ms: 0.305613
+  type: 'test'
+  ...
+# Subtest: invalid checksum is rejected
+ok 10 - invalid checksum is rejected
+  ---
+  duration_ms: 0.550466
+  type: 'test'
+  ...
+# Subtest: tiny and wrong-header images are rejected
+ok 11 - tiny and wrong-header images are rejected
+  ---
+  duration_ms: 0.224653
+  type: 'test'
+  ...
+# Subtest: repository traversal is rejected
+ok 12 - repository traversal is rejected
+  ---
+  duration_ms: 0.988374
+  type: 'test'
+  ...
+# Subtest: user Pages index is inferred
+ok 13 - user Pages index is inferred
+  ---
+  duration_ms: 0.194148
+  type: 'test'
+  ...
+# Subtest: other firmware products are rejected
+ok 14 - other firmware products are rejected
+  ---
+  duration_ms: 0.212504
+  type: 'test'
+  ...
+# Subtest: oversized firmware is rejected
+ok 15 - oversized firmware is rejected
+  ---
+  duration_ms: 0.097134
+  type: 'test'
+  ...
+# Subtest: unknown display variants are rejected
+ok 16 - unknown display variants are rejected
+  ---
+  duration_ms: 0.077705
+  type: 'test'
+  ...
+# Subtest: matching merged-image manifest is accepted
+ok 17 - matching merged-image manifest is accepted
+  ---
+  duration_ms: 0.258183
+  type: 'test'
+  ...
+# Subtest: wrong-chip manifest is rejected
+ok 18 - wrong-chip manifest is rejected
+  ---
+  duration_ms: 0.106678
+  type: 'test'
+  ...
+# Subtest: app-only flash offset is rejected
+ok 19 - app-only flash offset is rejected
+  ---
+  duration_ms: 0.212975
+  type: 'test'
+  ...
+# Subtest: unverified alternate image cannot be substituted
+ok 20 - unverified alternate image cannot be substituted
+  ---
+  duration_ms: 0.159126
+  type: 'test'
+  ...
+# Subtest: release version mismatch is rejected
+ok 21 - release version mismatch is rejected
+  ---
+  duration_ms: 0.076022
+  type: 'test'
+  ...
+# Subtest: multiple flash parts are rejected
+ok 22 - multiple flash parts are rejected
+  ---
+  duration_ms: 0.174598
+  type: 'test'
+  ...
+# Subtest: firmware sizes use explicit binary units
+ok 23 - firmware sizes use explicit binary units
+  ---
+  duration_ms: 0.08137
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 71.024219
+
++ xvfb-run -a /opt/pyvenv/bin/python scripts/gui_smoke.py
+GUI smoke: selection, edit, save, dry-run, emergency stop, and stale-event guard passed.
+Exit code: 0
+
++ /opt/pyvenv/bin/python scripts/browser_render_smoke.py
+Browser checks passed: real HTML/CSS and injected JavaScript with actual source metadata; assets, 1440/390/320px layouts, preview selection, controller selection, consent reset, source-build guard, and no duplicate browser warnings.
+No navigation, real network, module download, external installer distribution, USB transport, or firmware flashing was tested.
+Exit code: 0
+
++ /opt/pyvenv/bin/python scripts/package_web.py
+Website packaging refused: No compiled firmware is present. Run BUILD-FIRMWARE.cmd or the GitHub build workflow first.
+Exit code: 1

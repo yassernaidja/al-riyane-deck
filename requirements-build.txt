@@ -1,0 +1,4 @@
+# Build-time tools only. The desktop source has zero third-party runtime dependencies.
+platformio==6.1.18
+esptool==4.8.1
+pyinstaller==6.12.0

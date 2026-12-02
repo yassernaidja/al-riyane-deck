@@ -1,0 +1,17 @@
+{
+  "name": "Al-Riyane Deck",
+  "version": "1.1.0",
+  "new_install_prompt_erase": true,
+  "new_install_improv_wait_time": 0,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "al-riyane-deck-cyd-ili9341.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

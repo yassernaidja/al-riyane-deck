@@ -1,0 +1,32 @@
+{
+  "product": "al-riyane-deck",
+  "ready": true,
+  "version": "1.1.0",
+  "source_sha256": "e5e48a492cacdbfb8b420d6694c1095bdcd84dfe18c3f1aafc5c8c795a8f66d9",
+  "variants": [
+    {
+      "id": "cyd-ili9341",
+      "manifest": "manifest-cyd-ili9341.json",
+      "image": "al-riyane-deck-cyd-ili9341.bin",
+      "sha256": "196309f555975f6b0ad42c2314842783dfea8e6040965420ee36e9220e5feb6c",
+      "bytes": 396880
+    },
+    {
+      "id": "cyd-ili9341-inverted",
+      "manifest": "manifest-cyd-ili9341-inverted.json",
+      "image": "al-riyane-deck-cyd-ili9341-inverted.bin",
+      "sha256": "0b4b2d693bfc59d302c1251d92b3f1da27e7c2fdc3742760fbc477caf8e74cd8",
+      "bytes": 396896
+    },
+    {
+      "id": "cyd-st7789",
+      "manifest": "manifest-cyd-st7789.json",
+      "image": "al-riyane-deck-cyd-st7789.bin",
+      "sha256": "1591eda92009609b78c6110cebf2daa9554b4ac23e0321f94e45b779d557a9aa",
+      "bytes": 396832
+    }
+  ],
+  "built_at": "2026-12-02T22:40:00.612842+00:00",
+  "commit": "local-build",
+  "hardware_tested": false
+}

@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {repositoryFromLocation, validateBuild, manifestImage, validImage, formatBytes} from '../web/state.js';
+
+const item = () => ({id:'cyd-ili9341', manifest:'manifest-cyd-ili9341.json', image:'al-riyane-deck-cyd-ili9341.bin', sha256:'a'.repeat(64), bytes:900000});
+const info = v => ({product:'al-riyane-deck', ready:true, version:'1.1.0', variants:[v || item()]});
+const manifest = () => ({name:'Al-Riyane Deck', version:'1.1.0', builds:[{chipFamily:'ESP32', parts:[{path:item().image, offset:0}]}]});
+
+test('project Pages repository is inferred', () => assert.equal(repositoryFromLocation('', 'alex.github.io', '/al-riyane-deck/'), 'alex/al-riyane-deck'));
+test('user Pages root is inferred', () => assert.equal(repositoryFromLocation('', 'alex.github.io', '/'), 'alex/alex.github.io'));
+test('custom domains use explicit owner/repo', () => assert.equal(repositoryFromLocation('alex/deck', 'deck.example', '/'), 'alex/deck'));
+test('script-like repository names are rejected', () => assert.equal(repositoryFromLocation('javascript:alert(1)', 'example.com', '/'), ''));
+test('unknown domains get no invented GitHub link', () => assert.equal(repositoryFromLocation('', 'example.com', '/'), ''));
+test('source-only kit cannot enable flashing', () => assert.throws(() => validateBuild({ready:false}, 'cyd-ili9341'), e => e.code === 'MISSING_FIRMWARE'));
+test('correct build metadata is accepted', () => {const v=item(); assert.equal(validateBuild(info(v), v.id), v);});
+test('manifest path traversal is rejected', () => {const v=item(); v.manifest='../../bad.json'; assert.throws(() => validateBuild(info(v), v.id));});
+test('image path traversal is rejected', () => {const v=item(); v.image='../bad.bin'; assert.throws(() => validateBuild(info(v), v.id));});
+test('invalid checksum is rejected', () => {const v=item(); v.sha256='bad'; assert.throws(() => validateBuild(info(v), v.id));});
+test('tiny and wrong-header images are rejected', () => {assert.equal(validImage(new ArrayBuffer(20)), false); assert.equal(validImage(new ArrayBuffer(100000)), false);});
+test('repository traversal is rejected', () => assert.equal(repositoryFromLocation('../deck', 'example.com', '/'), ''));
+test('user Pages index is inferred', () => assert.equal(repositoryFromLocation('', 'alex.github.io', '/index.html'), 'alex/alex.github.io'));
+test('other firmware products are rejected', () => {const b=info(); b.product='other'; assert.throws(() => validateBuild(b, 'cyd-ili9341'));});
+test('oversized firmware is rejected', () => {const v=item(); v.bytes=4*1024*1024+1; assert.throws(() => validateBuild(info(v), v.id));});
+test('unknown display variants are rejected', () => assert.throws(() => validateBuild(info(), 'unknown')));
+test('matching merged-image manifest is accepted', () => assert.equal(manifestImage(manifest(), item(), '1.1.0'), item().image));
+test('wrong-chip manifest is rejected', () => {const m=manifest(); m.builds[0].chipFamily='ESP32-S3'; assert.throws(() => manifestImage(m,item(),'1.1.0'));});
+test('app-only flash offset is rejected', () => {const m=manifest(); m.builds[0].parts[0].offset=65536; assert.throws(() => manifestImage(m,item(),'1.1.0'));});
+test('unverified alternate image cannot be substituted', () => {const m=manifest(); m.builds[0].parts[0].path='other.bin'; assert.throws(() => manifestImage(m,item(),'1.1.0'));});
+test('release version mismatch is rejected', () => assert.throws(() => manifestImage(manifest(),item(),'9.0.0')));
+test('multiple flash parts are rejected', () => {const m=manifest(); m.builds[0].parts.push({path:'other.bin',offset:1}); assert.throws(() => manifestImage(m,item(),'1.1.0'));});
+test('firmware sizes use explicit binary units', () => assert.equal(formatBytes(102400), '100.0 KiB'));

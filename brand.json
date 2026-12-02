@@ -1,0 +1,19 @@
+{
+  "name": "Al-Riyane Deck",
+  "tagline": "USB touch macro controller",
+  "version": "1.1.0",
+  "palette": {
+    "purple": "#5A388C",
+    "lavender": "#8763A8",
+    "deep_purple": "#250E56",
+    "pink": "#E0465F",
+    "background": "#111114",
+    "surface": "#19191E",
+    "raised": "#222228",
+    "text": "#F4F1F7",
+    "muted": "#A5A0AC",
+    "border": "#343139"
+  },
+  "logo_source": "Upper-left logo extracted from the image supplied by the project owner.",
+  "ownership_note": "Confirm your rights to the supplied logo before public redistribution."
+}

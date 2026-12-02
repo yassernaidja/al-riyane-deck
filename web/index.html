@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Al-Riyane Deck — flash the ESP32-2432S028 six-key controller from the browser, then configure it in Studio.">
+  <meta name="theme-color" content="#0c0c0e">
+  <title>Al-Riyane Deck — Flash</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site-config.js" defer></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#install">Skip to installer</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#" aria-label="Al-Riyane Deck home">
+        <img src="assets/logo.png" alt="" width="36" height="36">
+        <span>Al-Riyane <strong>Deck</strong></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a class="active" href="#install">Install</a>
+        <a href="#desktop">Studio</a>
+        <a href="#setup">Setup</a>
+        <a id="source-link" hidden rel="noopener noreferrer" target="_blank">Source</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">ESP32-2432S028 <span>/</span> USB serial deck</p>
+        <h1 id="page-title">Flash the board.<br>Then set the six keys.</h1>
+        <p class="lede">Install the firmware in Chrome or Edge. Close the browser port, open Studio, and assign what each key does.</p>
+      </div>
+      <dl class="spec-row">
+        <div><dt>Chip</dt><dd>ESP32</dd></div>
+        <div><dt>Flash</dt><dd>4 MB</dd></div>
+        <div><dt>Panel</dt><dd>320 × 240</dd></div>
+        <div><dt>Touch</dt><dd>XPT2046</dd></div>
+        <div><dt>Release</dt><dd><span data-version>1.1.0</span></dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap workbench" id="install" aria-label="Deck preview and firmware installer">
+      <div class="preview-panel">
+        <div class="panel-top">
+          <h2>On the panel</h2>
+          <span class="mono">6 keys · 3 × 2</span>
+        </div>
+        <div class="chassis">
+          <div class="deck-top">
+            <span class="deck-brand"><img src="assets/logo.png" alt="" width="18" height="18"> Al-Riyane Deck</span>
+            <span class="mono">Creator</span>
+          </div>
+          <div class="key-grid" aria-label="Example keys; selecting one shows its assigned action">
+            <button class="key selected" style="--accent:#8763A8" data-demo="Mic toggle" data-action="Ctrl + Shift + M · example hotkey" aria-pressed="true"><span class="key-index">01</span><img src="assets/icons/mic.png" alt="" width="32" height="32"><strong>Mic toggle</strong></button>
+            <button class="key" style="--accent:#E0465F" data-demo="Record" data-action="Ctrl + Shift + R · example hotkey" aria-pressed="false"><span class="key-index">02</span><img src="assets/icons/record.png" alt="" width="32" height="32"><strong>Record</strong></button>
+            <button class="key" style="--accent:#AA8DC1" data-demo="Play / pause" data-action="Play / pause · system media key" aria-pressed="false"><span class="key-index">03</span><img src="assets/icons/play.png" alt="" width="32" height="32"><strong>Play / pause</strong></button>
+            <button class="key" style="--accent:#7955A0" data-demo="Browser" data-action="Open a website · configure its URL in Studio" aria-pressed="false"><span class="key-index">04</span><img src="assets/icons/browser.png" alt="" width="32" height="32"><strong>Browser</strong></button>
+            <button class="key" style="--accent:#B85A90" data-demo="Screenshot" data-action="Win + Shift + S · Windows screen capture" aria-pressed="false"><span class="key-index">05</span><img src="assets/icons/camera.png" alt="" width="32" height="32"><strong>Screenshot</strong></button>
+            <button class="key" style="--accent:#8763A8" data-demo="Next profile" data-action="Switch profile · Focus mode" aria-pressed="false"><span class="key-index">06</span><img src="assets/icons/grid.png" alt="" width="32" height="32"><strong>Next profile</strong></button>
+          </div>
+          <div class="deck-bottom"><span>320 × 240</span><span>Tap or hold</span><span>USB serial</span></div>
+        </div>
+        <div class="preview-details" aria-live="polite">
+          <span class="detail-label">Selected key</span>
+          <strong id="preview-title">Mic toggle</strong>
+          <span id="preview-action">Ctrl + Shift + M · example hotkey</span>
+        </div>
+        <p class="preview-note">This layout is an example. Labels, icons, colors, and actions are set in Studio after flashing.</p>
+      </div>
+
+      <div class="installer-panel">
+        <div class="panel-top">
+          <h2>Install firmware</h2>
+          <span class="version" id="version-label">v1.1.0</span>
+        </div>
+        <ol class="install-steps">
+          <li>
+            <span class="step-index">1</span>
+            <div>
+              <label class="field-label" for="variant">Display controller</label>
+              <select id="variant" aria-describedby="variant-help">
+                <option value="cyd-ili9341">ILI9341 — original CYD</option>
+                <option value="cyd-ili9341-inverted">ILI9341 — inverted colors</option>
+                <option value="cyd-st7789">ST7789 — CYD2USB revision</option>
+              </select>
+              <p class="field-help" id="variant-help">For the original ESP32-2432S028 with ILI9341 and XPT2046 touch.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-index">2</span>
+            <div>
+              <p class="field-label">Cable and port</p>
+              <div class="connection-note"><span class="status-dot" aria-hidden="true"></span><p>Use a USB data cable. Close Studio and any serial monitor before connecting.</p></div>
+            </div>
+          </li>
+          <li>
+            <span class="step-index">3</span>
+            <div>
+              <label class="consent"><input id="consent" type="checkbox"><span>I checked the display controller. Installing replaces the firmware on this board.</span></label>
+            </div>
+          </li>
+        </ol>
+        <div id="build-state" class="build-state" role="status" aria-live="polite">Checking firmware files…</div>
+        <esp-web-install-button id="installer">
+          <button id="flash-button" slot="activate" class="button primary full" disabled>Connect and install</button>
+        </esp-web-install-button>
+        <p id="browser-note" class="field-help">Desktop Chrome or Edge, on HTTPS or localhost. The browser asks for the serial port.</p>
+        <div id="build-help" class="build-help" hidden>
+          <p>This folder contains source, not compiled firmware.</p>
+          <a href="#build-guide">Generate the firmware files</a>
+        </div>
+        <details id="firmware-details" class="firmware-details" hidden>
+          <summary>Firmware file and checksum</summary>
+          <a id="binary-link" download>Download merged .bin</a>
+          <code id="fingerprint"></code>
+          <p id="image-size"></p>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap setup-steps" id="setup" aria-labelledby="setup-title">
+      <h2 class="section-label" id="setup-title">After the board restarts</h2>
+      <div class="steps-grid">
+        <article><span class="step-number">01</span><div><h3>Calibrate touch</h3><p>Press the four targets. Lift your finger between them. Hold the BOOT button to start again.</p></div></article>
+        <article><span class="step-number">02</span><div><h3>Connect Studio</h3><p>Close the browser’s serial connection. Open Studio and select the board’s COM port.</p></div></article>
+        <article><span class="step-number">03</span><div><h3>Save, sync, arm</h3><p>Review the key actions, save the profile, then arm the deck. Leave Studio running.</p></div></article>
+      </div>
+    </section>
+
+    <section class="wrap studio-section" id="desktop" aria-labelledby="studio-title">
+      <div class="studio-copy">
+        <p class="eyebrow">Windows companion</p>
+        <h2 id="studio-title">Al-Riyane Deck Studio</h2>
+        <p>One editor for profiles, the six-key layout, and the action behind each tap and hold. The board sends events over USB. Studio performs them on Windows.</p>
+        <dl class="studio-specs">
+          <div><dt>Actions</dt><dd>Shortcuts, text, media, apps, and links</dd></div>
+          <div><dt>Layout</dt><dd>Labels, icons, and colors per key</dd></div>
+          <div><dt>Profiles</dt><dd>Up to 24, switched from the deck</dd></div>
+        </dl>
+        <a class="button secondary" id="desktop-link" href="downloads/Al-Riyane-Deck-Studio-Source.zip" download>Download Studio source</a>
+        <p class="field-help" id="download-note">Python 3.11 or newer with Tk. Run START-STUDIO.cmd.<br>Computer actions run on Windows 10 and 11.</p>
+        <a class="text-link" id="windows-link" hidden>Windows build artifacts</a>
+      </div>
+      <figure class="studio-preview">
+        <img src="assets/studio-preview.png" alt="Al-Riyane Deck Studio: profile list, six-key editor and selected-key settings" width="1320" height="860" loading="lazy">
+        <figcaption>The desktop editor, shown from the application itself.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap notes-section" aria-labelledby="notes-title">
+      <div>
+        <p class="eyebrow">Before you connect</p>
+        <h2 id="notes-title">Board, shortcuts, and builds</h2>
+      </div>
+      <div class="notes-list">
+        <details open>
+          <summary>Which firmware fits a 2432S028?</summary>
+          <p>Use ILI9341 for the original resistive-touch board. The CYD2USB revision has a separate ST7789 build. The inverted ILI9341 option only changes color inversion. Match the controller on the panel, not the USB socket or the board number alone.</p>
+        </details>
+        <details>
+          <summary>Will the sample keys control my apps?</summary>
+          <p>Mic and recording keys send example shortcuts. Assign the same hotkeys in the application you want to control. This project does not detect a microphone, talk to OBS, or install an Elgato plugin.</p>
+        </details>
+        <details>
+          <summary>Why does Studio need to stay open?</summary>
+          <p>The board sends key events over USB serial. Studio receives them and runs the configured actions. Closing Studio stops those actions. Stop, or Ctrl + Alt + F12, cancels actions still waiting in the queue.</p>
+        </details>
+        <details id="build-guide">
+          <summary>Build the firmware and host this installer</summary>
+          <p>On Windows, run <strong>BUILD-FIRMWARE.cmd</strong> from the project folder. The first run downloads the ESP32 compiler and can sit near 0% for several minutes. It compiles three display builds, checks the images, and writes the website archive. It does not flash a board by itself.</p>
+          <div class="command"><code id="build-command">python scripts/prepare_installer.py</code><button type="button" id="copy-command">Copy</button></div>
+          <p>Upload the contents of <code>dist/Al-Riyane-Deck-Web-Server.zip</code> to an HTTPS server. The generated <code>web/firmware/</code> folder holds the merged binaries, manifests, and SHA-256 checksums.</p>
+          <p>On GitHub, the Build &amp; test workflow produces the same website. Pages deploys that built archive, not the uncompiled source folder.</p>
+          <a id="actions-link" class="text-link" hidden>Open build workflow</a>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Al-Riyane Deck <span data-version>1.1.0</span></span>
+      <span>ESP32-2432S028 · USB serial · Windows companion</span>
+    </div>
+  </footer>
+  <noscript><div class="noscript">Enable JavaScript to check the firmware and use the USB installer.</div></noscript>
+</body>
+</html>
