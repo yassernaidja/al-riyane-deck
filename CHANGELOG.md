@@ -2,17 +2,18 @@
 
 ## 1.1.0 — 2026-12-03
 
-- The deck draws a 320 × 240 page with the USB connector on the left. The
-  driver reports 240 × 320, so firmware keeps that scan and sets the real
-  page size. Boot also clears all four rotations so a previous image cannot
-  remain on the glass.
+- The deck draws a 320 × 240 page with the USB connector on the right. The
+  driver reports 240 × 320, so firmware uses a 180° scan and then sets the
+  real page size. Boot also clears all four rotations so a previous image
+  cannot remain on the glass. Saved touch maps from the earlier orientation
+  are discarded; hold BOOT to calibrate again.
 - Studio’s Configure action window keeps **Save action** visible when the
   action type is App.
 - Compiled firmware for all three display variants is in `web/firmware/`.
 - Studio and the board can show English or Arabic. English is the default.
   Windows Studio uses the bundled Tajawal font. Key labels accept either script.
   Arabic uses a right-to-left Studio layout, and the window scrolls on a short screen.
-- The Studio preview uses the board's 320 × 240 key positions, with the USB side on the left.
+- The Studio preview uses the board's 320 × 240 key positions, with the USB side on the right.
 
 ## 1.1.0 — 2026-12-02
 

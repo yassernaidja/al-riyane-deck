@@ -526,7 +526,7 @@ class DeckApp(tk.Tk):
         dw,dh=320*scale,240*scale
         ox,oy=(w-dw)/2,(h-dh)/2
         round_rect(c,ox-7,oy-7,ox+dw+7,oy+dh+7,8,fill='#0C0C0E',outline=BORDER)
-        c.create_rectangle(ox-7,oy+dh*0.40,ox-3,oy+dh*0.62,fill='#3A3A40',outline='')
+        c.create_rectangle(ox+dw+3,oy+dh*0.40,ox+dw+7,oy+dh*0.62,fill='#3A3A40',outline='')
         c.create_rectangle(ox,oy,ox+dw,oy+dh,fill='#08080A',outline='')
         self.tile_bounds=[]
         for i,b in enumerate(active_profile(self.config)['buttons']):

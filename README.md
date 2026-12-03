@@ -18,9 +18,9 @@ Pages, then use **Connect and install** in desktop Chrome or Edge. The images
 were compiled on Windows. A Windows `.exe` is produced by `BUILD-ALL.cmd` or
 the GitHub workflow and is not stored here.
 
-Hold the board **wide, with the USB connector on the left**. The glass is
+Hold the board **wide, with the USB connector on the right**. The glass is
 320 × 240 in that orientation. The display driver still reports a tall
-240 × 320 panel, so the firmware keeps that scan direction and draws the full
+240 × 320 panel, so the firmware turns that scan 180° and draws the full
 wide page. That also clears whatever was previously on the screen.
 
 Studio’s action window keeps **Save action** on screen for every action,
@@ -85,7 +85,7 @@ it cannot undo actions that already ran.
 ## Hardware target
 
 The main configuration is **ESP32-2432S028R**, a classic ESP32 with 4 MB flash,
-a 320 × 240 display used wide (USB on the left), and XPT2046 resistive touch.
+a 320 × 240 display used wide (USB on the right), and XPT2046 resistive touch.
 A board label without its suffix does not establish the actual panel or touch
 controller. Check the supplier's specification before flashing.
 [Hardware references](docs/SOURCES.md#hardware).

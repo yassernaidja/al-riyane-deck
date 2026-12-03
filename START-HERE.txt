@@ -9,7 +9,7 @@ FLASH
 2. Double-click HOST-FLASH-PAGE.cmd, or BUILD-FIRMWARE.cmd if you changed
    firmware source. Open the page in desktop Chrome or Edge.
 3. Choose the board variant, connect, and install.
-4. Hold the board wide, USB connector on the left. Press the center of each
+4. Hold the board wide, USB connector on the right. Press the center of each
    calibration target.
 
 STUDIO

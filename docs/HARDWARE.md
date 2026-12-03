@@ -2,9 +2,9 @@
 
 The main configuration targets the classic **ESP32-2432S028R CYD**: 4 MB flash,
 ILI9341 display and XPT2046 resistive touch. Hold the board wide, USB connector
-on the left. The page is 320 × 240. The ILI9341 driver still describes a tall
-240 × 320 panel, so firmware selects that scan and then sets the width and
-height to the real page. The short label ESP32-2432S028 does not establish the
+on the right. The page is 320 × 240. The ILI9341 driver still describes a tall
+240 × 320 panel, so firmware selects the 180° scan and then sets the width
+and height to the real page. The short label ESP32-2432S028 does not establish the
 panel controller or touch type of every seller's revision. Verify those details
 before flashing. References H1/H2/H4 are in [SOURCES.md](SOURCES.md).
 

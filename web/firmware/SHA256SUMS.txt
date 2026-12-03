@@ -1,3 +1,3 @@
-e35e7153e6292a18f5db6cc88610c663a2c2f1fe3086c45b56ce80c68bc43d73  al-riyane-deck-cyd-ili9341.bin
-c9946822d1f0f00e1eb113a7c9ac716ea9711398a2fab6b6b18636ac5dd3673c  al-riyane-deck-cyd-ili9341-inverted.bin
-544ca0d424f104a938f89129dc7a6c6f47fb532c61cc64e01130e36ad437eb9f  al-riyane-deck-cyd-st7789.bin
+4341c86f8d7c30b02e674e327c31f5022d98e414eacab66639d47d6710af7640  al-riyane-deck-cyd-ili9341.bin
+f18450472332aee872aeb6d40fcae342fbc7011260252e070e71b0c301945b07  al-riyane-deck-cyd-ili9341-inverted.bin
+5bf3c137af31ad9fc2741d0bd3433453c59d8a6d4b281a56e1d9db75700d663e  al-riyane-deck-cyd-st7789.bin

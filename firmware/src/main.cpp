@@ -13,20 +13,21 @@
 #define DECK_VARIANT "cyd-ili9341"
 #endif
 constexpr char VERSION[]="1.1.0";
+constexpr uint32_t CAL_VERSION=4;
 constexpr uint32_t BACKGROUND=0x111114, SURFACE=0x19191E, PINK=0xE0465F, MUTED=0xA5A0AC;
 constexpr int TOUCH_CS=33, TOUCH_IRQ=36, TOUCH_CLK=25, TOUCH_MOSI=32, TOUCH_MISO=39;
 constexpr size_t LINE_LIMIT=8192;
 constexpr uint32_t HOLD_MS=700, LINK_TIMEOUT=3500;
-// This glass is wide, 320×240, with the USB connector on the left. Its native
-// scan already runs left to right in rotation 0, but the driver still reports
-// 240×320, so a normal landscape draw stops 80 columns short and the previous
-// firmware stays visible on the right.
+// Hold the board wide with the USB-C connector on the right. Rotation 2 is a
+// 180° memory scan from rotation 0 and does not swap the axes. The driver
+// still reports 240×320, so the page is forced to 320×240 after that scan.
+// Boot clears all four rotations so a previous image cannot stay on the glass.
 class DeckPanel : public TFT_eSPI {
 public:
   void beginWide(){
     init();
     for(uint8_t r=0;r<4;++r){setRotation(r);fillScreen(TFT_BLACK);}
-    setRotation(0);
+    setRotation(2);
     _width=320;_height=240;resetViewport();fillScreen(TFT_BLACK);
   }
 };
@@ -122,8 +123,8 @@ void drawDeck(){
   tft.fillScreen(color(BACKGROUND));drawHeader();for(int i=0;i<6;++i)drawTile(i);
   const char* port=tr("USB SERIAL","منفذ USB");
   const char* gesture=tr("TAP / HOLD 0.7s","لمسة / تثبيت 0.7ث");
-  deckText(tft,uiArabic()?gesture:port,8,222,color(MUTED),0);
-  deckText(tft,uiArabic()?port:gesture,312,222,color(MUTED),2);
+  deckText(tft,gesture,8,222,color(MUTED),0);
+  deckText(tft,port,312,222,color(MUTED),2);
 }
 void setBrightness(){ledcWrite(0,map(brightness,0,100,0,255));}
 
@@ -199,7 +200,7 @@ void handleCalibration(bool down,TS_Point p){
     transform=candidate;calibrated=true;calibrating=false;
     if(storageReady){
       if(prefs.putBytes("cal",&transform,sizeof(transform))!=sizeof(transform))reply("warning",nullptr,"Calibration could not be saved.");
-      else prefs.putUInt("calVersion",3);
+      else prefs.putUInt("calVersion",CAL_VERSION);
     }
     drawDeck();reply("calibration",nullptr,"complete");
   }
@@ -277,7 +278,7 @@ void setup(){
   if(storageReady){
     String saved=prefs.getString("layout","");
     if(saved.length()&&saved.length()<6144&&!deserializeJson(inputDoc,saved))applyConfig(inputDoc.as<JsonObject>(),false);
-    if(prefs.getUInt("calVersion",0)==3&&prefs.getBytesLength("cal")==sizeof(transform)){
+    if(prefs.getUInt("calVersion",0)==CAL_VERSION&&prefs.getBytesLength("cal")==sizeof(transform)){
       prefs.getBytes("cal",&transform,sizeof(transform));
       calibrated=std::isfinite(transform.a)&&std::isfinite(transform.b)&&std::isfinite(transform.c)&&std::isfinite(transform.d)&&std::isfinite(transform.e)&&std::isfinite(transform.f)
         &&fabsf(transform.a*transform.e-transform.b*transform.d)>0.00001f;
