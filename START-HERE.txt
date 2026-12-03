@@ -4,6 +4,11 @@ AL-RIYANE DECK 1.1.0
 Six touchscreen keys for a classic ESP32-2432S028 CYD. Studio on Windows
 runs the actions you assign.
 
+DOWNLOAD
+Right-click the GitHub zip and choose Extract All. Open that folder.
+Do not double-click a file from inside the zip window. Windows would copy
+only that one file and Studio would not find the rest of the project.
+
 FLASH
 1. Install Python 3.11 or newer with Tcl/Tk.
 2. Double-click HOST-FLASH-PAGE.cmd, or BUILD-FIRMWARE.cmd if you changed

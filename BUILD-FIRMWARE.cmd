@@ -2,6 +2,13 @@
 setlocal
 cd /d "%~dp0"
 title Al-Riyane Deck - Yasser Naidja - Build firmware and installer
+if not exist "scripts\prepare_installer.py" (
+  echo.
+  echo This file was opened from inside the downloaded zip.
+  echo Right-click the zip, choose Extract All, open the new folder, and run this file there.
+  pause
+  exit /b 1
+)
 echo.
 echo Al-Riyane Deck firmware build
 echo The first run downloads the ESP32 compiler. That file is large.

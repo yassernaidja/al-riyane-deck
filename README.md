@@ -63,7 +63,13 @@ Compilation success is not a substitute for testing your particular board.
 
 ## Run Studio
 
-Double-click **`START-STUDIO.cmd`**, or run:
+Extract the GitHub zip first (**Extract All**), then open the folder. Double-click
+**`START-STUDIO.cmd`** from that folder. Opening the launcher from inside the
+zip window copies only the launcher, and Windows then reports that
+`desktop\main.py` is missing. If that happens, the launcher extracts the zip
+into your `Al-Riyane-Deck` folder and starts Studio from there.
+
+Or run:
 
 ```bash
 python desktop/main.py

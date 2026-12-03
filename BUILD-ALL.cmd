@@ -2,6 +2,13 @@
 setlocal
 cd /d "%~dp0"
 title Al-Riyane Deck - Yasser Naidja - Build release packages
+if not exist "scripts\prepare_installer.py" (
+  echo.
+  echo This file was opened from inside the downloaded zip.
+  echo Right-click the zip, choose Extract All, open the new folder, and run this file there.
+  pause
+  exit /b 1
+)
 where py >nul 2>nul
 if not errorlevel 1 (
   py -3 scripts\prepare_installer.py --desktop

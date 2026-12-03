@@ -2,7 +2,7 @@
 
 ## Installation and launch
 
-The supported automation target is Windows 10/11 x64. The source program uses Python’s standard library and Tk. Install Python 3.11–3.13 with Tcl/Tk, then launch `START-STUDIO.cmd` or `python desktop/main.py`. No third-party Python runtime package is needed.
+The supported automation target is Windows 10/11 x64. The source program uses Python’s standard library and Tk. Install Python 3.11 or newer with Tcl/Tk. Extract the GitHub zip, then launch `START-STUDIO.cmd` from the extracted folder, or run `python desktop/main.py`. No third-party Python runtime package is needed.
 
 The Windows GitHub job packages Python, Tk, and the application into a portable folder. Extract `Al-Riyane-Deck-Windows.zip` and keep `AlRiyaneDeck.exe` together with its `_internal` folder and assets. The build is not code-signed. Do not disable operating-system security protections to run an untrusted download; review/build the source yourself and verify the release you use.
 

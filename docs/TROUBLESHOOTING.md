@@ -4,7 +4,7 @@
 | --- | --- |
 | The page says firmware is not built | Download the generated `web-server` artifact after a successful GitHub build. The source ZIP intentionally has no `.bin` files. |
 | Windows app is missing | Run the Windows build job and extract the `windows-app` artifact, or run source mode with Python/Tk. No `.exe` was prebuilt in this delivery. |
-| Studio does not start | Run `python desktop/main.py` from a terminal. Check Python/Tk installation and the per-user `startup-error.log`. Keep bundled assets and `_internal` beside a packaged executable. |
+| `can't open file desktop\main.py` | The launcher was opened from inside the zip. Extract the zip with Extract All, then run `START-STUDIO.cmd` from the extracted folder. The launcher also extracts a zip it can find in Downloads into `%USERPROFILE%\Al-Riyane-Deck`. |
 | No COM port | Try a known data cable and another USB port. Check Device Manager. Use the correct USB bridge driver from its manufacturer or Windows Update. |
 | Port busy/access denied | Disconnect Studio, browser serial sessions, Arduino/PlatformIO monitors and other tools. Only one program should own the port. |
 | No firmware handshake | Check selected COM port and that the correct firmware was flashed. Reboot the board. Another ESP32 sketch is not a Al-Riyane Deck device. |

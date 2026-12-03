@@ -14,6 +14,8 @@
   Windows Studio uses the bundled Tajawal font. Key labels accept either script.
   Arabic uses a right-to-left Studio layout, and the window scrolls on a short screen.
 - The Studio preview uses the board's 320 × 240 key positions, with the USB side on the right.
+- Opening Studio from inside the GitHub zip extracts the full project and starts
+  it from the extracted folder. Extract All remains the normal way to open the download.
 
 ## 1.1.0 — 2026-12-02
 
