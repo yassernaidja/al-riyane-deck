@@ -26,7 +26,7 @@ class ModelTests(unittest.TestCase):
         self.config['profiles'][0]['buttons'][0]['color']='red'
         with self.assertRaises(ValidationError):validate_config(self.config)
     def test_label_length_and_unicode_rejected(self):
-        for text in ['1234567890123','مرحبا','line\nbreak','']:
+        for text in ['1234567890123','line\nbreak','','🌸','مرحبا مرحبا مرحبا']:
             with self.subTest(text=text):
                 config=default_config();config['profiles'][0]['buttons'][0]['label']=text
                 with self.assertRaises(ValidationError):validate_config(config)
@@ -61,6 +61,12 @@ class ModelTests(unittest.TestCase):
         with self.assertRaises(ValidationError):validate_config(self.config)
     def test_unknown_profile_target_rejected(self):
         with self.assertRaises(ValidationError):validate_action({'type':'profile','value':'not-there'},{'creator'})
+    def test_arabic_label_and_language(self):
+        config=default_config();config['profiles'][0]['name']='استوديو';config['profiles'][0]['buttons'][0]['label']='ميكروفون'
+        clean=validate_config(config)
+        self.assertEqual(clean['profiles'][0]['buttons'][0]['label'],'ميكروفون')
+        self.assertEqual(device_config(clean,'9','ar')['lang'],'ar')
+        self.assertEqual(device_config(clean,'9')['lang'],'en')
     def test_no_actions_sent_to_device(self):
         packet=device_config(self.config,'12');text=json.dumps(packet)
         for private in ['hotkey','https://','ctrl+','tap','hold','args']:self.assertNotIn(private,text)

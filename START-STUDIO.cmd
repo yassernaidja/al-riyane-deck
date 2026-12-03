@@ -1,5 +1,6 @@
 @echo off
 setlocal
+title Al-Riyane Deck Studio - Yasser Naidja
 cd /d "%~dp0"
 if exist "desktop\dist\AlRiyaneDeck\AlRiyaneDeck.exe" (
  start "" "desktop\dist\AlRiyaneDeck\AlRiyaneDeck.exe"

@@ -1,5 +1,6 @@
 @echo off
 setlocal
+title Al-Riyane Deck - Yasser Naidja - Flash page
 cd /d "%~dp0"
 where py >nul 2>nul
 if not errorlevel 1 (

@@ -18,7 +18,9 @@ The companion must stay open. Minimizing it is sufficient. Closing it releases t
 
 ## Configure a key
 
-Select one of the six preview tiles. Edit its printable-ASCII label (maximum 12 characters), choose one of 24 line icons, and select an accent color. Drag one tile onto another to swap their complete definitions.
+Select one of the six preview tiles. Edit its label (maximum 12 English or Arabic characters), choose one of 24 line icons, and select an accent color. Drag one tile onto another to swap their complete definitions.
+
+The **English** and **العربية** buttons switch Studio and, after Save & sync, the fixed words on the board. English is the default. Arabic turns the Studio layout right to left: the sidebar moves to the right and labels align to the right. The six keys stay in the same order as the physical board. Both languages use the bundled Tajawal font on Windows. If the screen is shorter or narrower than the editor, use the scroll bars. Key labels can be Arabic even while the menus stay in English.
 
 The **PNG** button imports an image up to 2 MB and 2048 × 2048. Transparent artwork works best. Opaque dark artwork on a white background is also supported. The importer fits it into a 28 × 28 safe area within a 32 × 32 monochrome mask. It is not a full-color icon uploader. Selecting a built-in icon removes the custom mask.
 

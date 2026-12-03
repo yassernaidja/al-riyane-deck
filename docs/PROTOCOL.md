@@ -65,7 +65,7 @@ Device validates the whole configuration before replacing its current layout, th
 {"type":"ack","request":"12","detail":"saved"}
 ```
 
-`request` is at most 40 characters. Profile IDs use 1–32 letters/digits/underscore/hyphen; names are 1–18 printable ASCII characters. Labels are 1–12 printable ASCII characters. `brightness` is an integer 15–100. Color is `#RRGGBB`. Icon names must exist in the compiled icon table.
+`request` is at most 40 characters. Profile IDs use 1–32 letters/digits/underscore/hyphen. Names are 1–18 characters and labels are 1–12 characters, each in English or Arabic (the letters Tajawal can draw on the board). `lang` is optional and is `en` or `ar`; omitted means English. It changes the fixed on-screen words, not the key labels. `brightness` is an integer 15–100. Color is `#RRGGBB`. Icon names must exist in the compiled icon table.
 
 `bitmap` is either empty or exactly 256 hexadecimal characters: 128 bytes, 32 rows × four bytes, MSB-first within each byte. A set bit draws a foreground pixel. A custom bitmap overrides the built-in icon but keeps a valid built-in name as fallback metadata.
 

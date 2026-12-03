@@ -24,8 +24,10 @@ Hold the board **wide, with the USB connector on the left**. The glass is
 wide page. That also clears whatever was previously on the screen.
 
 Studio’s action window keeps **Save action** on screen for every action,
-including **App**. See [validation](docs/VALIDATION.md) for what has been
-compiled and what still needs a full pass on your board.
+including **App**. English is the default language. **العربية** switches Studio
+and, after Save & sync, the fixed words on the board. Both use Tajawal.
+See [validation](docs/VALIDATION.md) for what has been compiled and what still
+needs a full pass on your board.
 
 ## Build the firmware and install page
 

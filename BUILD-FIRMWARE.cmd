@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title Al-Riyane Deck - Build firmware and installer
+title Al-Riyane Deck - Yasser Naidja - Build firmware and installer
 echo.
 echo Al-Riyane Deck firmware build
 echo The first run downloads the ESP32 compiler. That file is large.

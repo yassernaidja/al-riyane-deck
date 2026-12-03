@@ -1,0 +1,303 @@
+"""Studio language. English is the default. Arabic uses the bundled Tajawal font."""
+from __future__ import annotations
+import os
+from pathlib import Path
+
+LANG = "en"
+STRINGS = {
+    "en": {
+        "studio": "DECK STUDIO",
+        "profiles": "PROFILES",
+        "new": "+ New",
+        "copy": "Copy",
+        "rename": "Rename",
+        "delete": "Delete",
+        "connection": "DEVICE CONNECTION",
+        "not_connected": "Not connected",
+        "connected": "Connected",
+        "opening": "Opening the port",
+        "offline": "Offline",
+        "connect": "Connect via USB",
+        "disconnect": "Disconnect",
+        "refresh": "Refresh ports",
+        "calibrate": "Calibrate touch",
+        "import": "Import",
+        "export": "Export",
+        "local_note": "USB serial · Local profiles",
+        "companion": "Windows companion",
+        "editor": "Deck editor",
+        "editor_help": "Select a key to edit its appearance and actions.",
+        "disarmed": "○  Disarmed",
+        "armed": "●  Armed",
+        "stop": "STOP",
+        "touch_meta": "3 × 2  /  TOUCH",
+        "drag_help": "Select a key to edit. Drag one key onto another to swap.",
+        "brightness": "DISPLAY BRIGHTNESS",
+        "activity": "ACTIVITY",
+        "emergency": "Emergency stop: Ctrl + Alt + F12  •  Close Studio to stop all macros.",
+        "key": "KEY",
+        "key_settings": "Key settings",
+        "custom_icon": "CUSTOM ICON",
+        "label_field": "LABEL  /  MAX 12 CHARACTERS",
+        "icon_field": "ICON",
+        "color_field": "ACCENT COLOR",
+        "tap": "Tap",
+        "hold": "Hold · 0.7s",
+        "sequence": "ACTION SEQUENCE",
+        "add": "+ Add",
+        "edit": "Edit",
+        "dry": "Dry run",
+        "run": "Run in 3s",
+        "save_sync": "Save & sync to deck",
+        "local_only": "Local profile · no device",
+        "unsaved": "Unsaved changes · save to apply",
+        "syncing": "Saved locally · syncing…",
+        "synced": "Saved & synced to device",
+        "sync_fail": "Sync failed · reconnect or retry",
+        "offline_status": "Device offline · actions paused",
+        "layout": "LAYOUT",
+        "demo_preview": "DEMO PREVIEW",
+        "live_preview": "LIVE LAYOUT PREVIEW",
+        "one_action": "1 action",
+        "many_actions": "{n} actions",
+        "untitled": "Untitled",
+        "device_spec": "ESP32 CYD  /  320 × 240",
+        "usb": "USB SERIAL",
+        "configure_action": "Configure action",
+        "action_type": "ACTION TYPE",
+        "cancel": "Cancel",
+        "save_action": "Save action",
+        "browse": "Browse .exe",
+        "args_hint": "Arguments (JSON string array, for example [\"--new-window\"])",
+        "check_action": "Check this action",
+        "hint_hotkey": "Modifiers first, one key last. Example: ctrl+shift+m.\nConfigure matching hotkeys in OBS, Discord, or your target app.",
+        "hint_text": "Types into the currently focused window using Unicode input.\nAvoid saving passwords, secrets, or sensitive personal data.",
+        "hint_media": "Controls the Windows media session or system volume.",
+        "hint_url": "Open an http:// or https:// address in your default browser.",
+        "hint_app": "Launch a local Windows .exe. No command shell or script\ninterpreter is automatically added.",
+        "hint_delay": "Pause this sequence for 0–10000 milliseconds.",
+        "hint_profile": "Switch the deck to another profile. This must be the\nlast action in a multi-step sequence.",
+        "new_profile_title": "New profile",
+        "new_profile_prompt": "Profile name (18 English or Arabic characters maximum):",
+        "cannot_copy": "Cannot copy profile",
+        "rename_title": "Rename profile",
+        "rename_prompt": "Profile name:",
+        "keep_one": "Keep one profile",
+        "keep_one_body": "At least one profile is required.",
+        "delete_title": "Delete profile",
+        "delete_prompt": "Delete this profile? Any actions that switch to it will also be removed.",
+        "check_profile": "Check profile",
+        "invalid_color": "Invalid color",
+        "invalid_color_body": "Use a six-digit hex color, such as #E0465F.",
+        "choose_color": "Choose key accent",
+        "icon_title": "Import PNG icon",
+        "icon_imported": "Custom PNG converted to a 32×32 monochrome device icon.",
+        "icon_fail": "Could not import icon",
+        "demo_log": "Demo preview. No physical device is connected.",
+        "ready_log": "Ready. Connect your deck, review the actions, then arm it.",
+        "example_log": "Mic / record defaults are example shortcuts. Match them in your target application.",
+        "config_not_loaded": "Configuration not loaded",
+        "config_not_loaded_body": "Your saved file was preserved. Defaults are shown.\n\n",
+        "saved_log": "Profile saved. Configuration changes never run actions.",
+        "save_fail": "Could not save",
+        "calibrate_log": "Touch each of the four targets on the device; hold briefly and lift.",
+        "calibrate_need": "Connect first",
+        "calibrate_need_body": "Connect the device before starting touch calibration.",
+        "not_ready": "Not ready to arm",
+        "not_ready_body": "Connect your deck, finish touch calibration, and Save & sync before arming. Imported and edited profiles always start disarmed.",
+        "armed_log": "Armed. Physical keys now execute their configured actions.",
+        "stopped_log": "Stopped. Actions disarmed and pending macros canceled.",
+        "import_title": "Import profile collection",
+        "import_review": "Review imported actions",
+        "import_prompt": "This replaces the current collection. Imported actions may launch applications, type text, or open websites.\n\nThe deck will be DISARMED. Review every action before arming. Continue?",
+        "imported_log": "Profiles imported. Review actions, save and sync, then explicitly arm.",
+        "import_fail": "Import failed",
+        "export_title": "Export profile collection",
+        "exported_log": "Profiles exported. Do not share files containing sensitive typed text.",
+        "export_fail": "Export failed",
+        "demo_mode": "Demo mode",
+        "demo_info": "Restart without --demo to connect real hardware.",
+        "no_device": "No device",
+        "no_device_body": "Connect your CYD with a USB data cable, then refresh ports.",
+        "no_port": "No serial device found",
+        "arm_first": "Arm first",
+        "arm_first_body": "Save and sync, then arm the connected deck before running real actions.",
+        "run_title": "Run real actions?",
+        "run_prompt": "Studio will minimize. Switch to the target application. The selected sequence will run after 3 seconds.\n\nCtrl+Alt+F12 stops queued actions.",
+        "unsaved_title": "Unsaved changes",
+        "unsaved_prompt": "Save your changes before closing?",
+        "check_sequence": "Check sequence",
+    },
+    "ar": {
+        "studio": "استوديو السطح",
+        "profiles": "الملفات",
+        "new": "+ جديد",
+        "copy": "نسخ",
+        "rename": "تسمية",
+        "delete": "حذف",
+        "connection": "اتصال الجهاز",
+        "not_connected": "غير متصل",
+        "connected": "متصل",
+        "opening": "جار فتح المنفذ",
+        "offline": "غير متصل",
+        "connect": "اتصال USB",
+        "disconnect": "قطع الاتصال",
+        "refresh": "تحديث المنافذ",
+        "calibrate": "معايرة اللمس",
+        "import": "استيراد",
+        "export": "تصدير",
+        "local_note": "منفذ USB · ملفات محلية",
+        "companion": "مرافق ويندوز",
+        "editor": "محرر السطح",
+        "editor_help": "اختر مفتاحا لتعديل شكله وأوامره.",
+        "disarmed": "○  غير مفعل",
+        "armed": "●  مفعل",
+        "stop": "إيقاف",
+        "touch_meta": "3 × 2  /  لمس",
+        "drag_help": "اختر مفتاحا. اسحب مفتاحا فوق آخر للتبديل.",
+        "brightness": "سطوع الشاشة",
+        "activity": "النشاط",
+        "emergency": "إيقاف طارئ: Ctrl + Alt + F12  •  أغلق الاستوديو لإيقاف الأوامر.",
+        "key": "مفتاح",
+        "key_settings": "إعدادات المفتاح",
+        "custom_icon": "أيقونة خاصة",
+        "label_field": "الاسم  /  12 حرفا",
+        "icon_field": "أيقونة",
+        "color_field": "اللون",
+        "tap": "لمسة",
+        "hold": "تثبيت 0.7ث",
+        "sequence": "الأوامر",
+        "add": "+ إضافة",
+        "edit": "تعديل",
+        "dry": "تجربة",
+        "run": "تشغيل بعد 3ث",
+        "save_sync": "حفظ ومزامنة",
+        "local_only": "ملف محلي · بلا جهاز",
+        "unsaved": "تغييرات غير محفوظة",
+        "syncing": "حفظ محلي · جار المزامنة",
+        "synced": "تم الحفظ والمزامنة",
+        "sync_fail": "فشلت المزامنة",
+        "offline_status": "الجهاز غير متصل · الأوامر متوقفة",
+        "layout": "التخطيط",
+        "demo_preview": "معاينة",
+        "live_preview": "التخطيط المباشر",
+        "one_action": "أمر واحد",
+        "many_actions": "{n} أوامر",
+        "untitled": "بدون اسم",
+        "device_spec": "ESP32 CYD  /  320 × 240",
+        "usb": "منفذ USB",
+        "configure_action": "إعداد الأمر",
+        "action_type": "نوع الأمر",
+        "cancel": "إلغاء",
+        "save_action": "حفظ الأمر",
+        "browse": "اختيار ملف",
+        "args_hint": "الوسائط (مصفوفة JSON، مثال [\"--new-window\"])",
+        "check_action": "راجع هذا الأمر",
+        "hint_hotkey": "المعدّلات أولا ثم مفتاح واحد. مثال: ctrl+shift+m.\nطابق الاختصار في البرنامج الذي تريد التحكم به.",
+        "hint_text": "يكتب في النافذة النشطة بنص يونيكود.\nلا تحفظ كلمات المرور أو البيانات الحساسة.",
+        "hint_media": "يتحكم في وسائط ويندوز أو مستوى الصوت.",
+        "hint_url": "يفتح عنوان http:// أو https:// في المتصفح.",
+        "hint_app": "يشغّل ملف Windows .exe محلي.\nلا يضاف مفسر أوامر تلقائيا.",
+        "hint_delay": "يوقف التسلسل من 0 إلى 10000 مللي ثانية.",
+        "hint_profile": "ينتقل إلى ملف آخر. يجب أن يكون\nآخر أمر في التسلسل.",
+        "new_profile_title": "ملف جديد",
+        "new_profile_prompt": "اسم الملف (18 حرفا عربيا أو إنجليزيا كحد أقصى):",
+        "cannot_copy": "تعذر النسخ",
+        "rename_title": "إعادة التسمية",
+        "rename_prompt": "اسم الملف:",
+        "keep_one": "أبق ملفا واحدا",
+        "keep_one_body": "يجب الإبقاء على ملف واحد على الأقل.",
+        "delete_title": "حذف الملف",
+        "delete_prompt": "حذف هذا الملف؟ ستحذف أيضا الأوامر التي تنتقل إليه.",
+        "check_profile": "راجع الملف",
+        "invalid_color": "لون غير صالح",
+        "invalid_color_body": "استخدم لونا من ستة أرقام، مثل #E0465F.",
+        "choose_color": "لون المفتاح",
+        "icon_title": "استيراد أيقونة PNG",
+        "icon_imported": "تم تحويل الصورة إلى أيقونة أحادية اللون 32×32.",
+        "icon_fail": "تعذر استيراد الأيقونة",
+        "demo_log": "معاينة. لا يوجد جهاز متصل.",
+        "ready_log": "جاهز. صِل السطح، راجع الأوامر، ثم فعّله.",
+        "example_log": "اختصارات الميكروفون والتسجيل أمثلة. طابقها في البرنامج الهدف.",
+        "config_not_loaded": "لم يتم تحميل الإعداد",
+        "config_not_loaded_body": "تم الإبقاء على الملف المحفوظ. تظهر الإعدادات الافتراضية.\n\n",
+        "saved_log": "تم حفظ الملف. تغيير الإعداد لا يشغّل الأوامر.",
+        "save_fail": "تعذر الحفظ",
+        "calibrate_log": "المس الأهداف الأربعة على الجهاز، اضغط قليلا ثم ارفع.",
+        "calibrate_need": "اتصل أولا",
+        "calibrate_need_body": "صل الجهاز قبل بدء معايرة اللمس.",
+        "not_ready": "غير جاهز للتفعيل",
+        "not_ready_body": "صل السطح، أكمل معايرة اللمس، ثم احفظ وزامن قبل التفعيل.",
+        "armed_log": "تم التفعيل. المفاتيح الآن تنفذ أوامرها.",
+        "stopped_log": "تم الإيقاف. ألغيت الأوامر المعلقة.",
+        "import_title": "استيراد الملفات",
+        "import_review": "راجع الأوامر المستوردة",
+        "import_prompt": "سيستبدل هذا المجموعة الحالية. قد تفتح الأوامر برامج أو تكتب نصا أو مواقع.\n\nسيصبح السطح غير مفعل. راجع كل أمر قبل التفعيل. المتابعة؟",
+        "imported_log": "تم الاستيراد. راجع الأوامر، احفظ وزامن، ثم فعّل يدويا.",
+        "import_fail": "فشل الاستيراد",
+        "export_title": "تصدير الملفات",
+        "exported_log": "تم التصدير. لا تشارك ملفا فيه نص حساس.",
+        "export_fail": "فشل التصدير",
+        "demo_mode": "وضع المعاينة",
+        "demo_info": "أعد التشغيل بدون --demo للاتصال بالجهاز.",
+        "no_device": "لا يوجد جهاز",
+        "no_device_body": "صل لوحة CYD بكبل بيانات ثم حدّث المنافذ.",
+        "no_port": "لم يُعثر على منفذ",
+        "arm_first": "فعّل أولا",
+        "arm_first_body": "احفظ وزامن، ثم فعّل السطح المتصل قبل تشغيل أوامر حقيقية.",
+        "run_title": "تشغيل أوامر حقيقية؟",
+        "run_prompt": "سيصغّر الاستوديو. انتقل إلى البرنامج الهدف. سيبدأ التسلسل بعد 3 ثوان.\n\nCtrl+Alt+F12 يوقف الأوامر.",
+        "unsaved_title": "تغييرات غير محفوظة",
+        "unsaved_prompt": "حفظ التغييرات قبل الإغلاق؟",
+        "check_sequence": "راجع التسلسل",
+    },
+}
+
+
+def is_arabic():
+    return LANG == "ar"
+
+def t(key):
+    return STRINGS.get(LANG, STRINGS["en"]).get(key) or STRINGS["en"].get(key, key)
+
+
+def language_path():
+    base = Path(os.environ.get("APPDATA", str(Path.home() / ".config")))
+    return base / "AlRiyaneDeck" / "language.txt"
+
+
+def load_language():
+    global LANG
+    try:
+        value = language_path().read_text(encoding="utf-8").strip()
+    except OSError:
+        value = "en"
+    LANG = "ar" if value == "ar" else "en"
+    return LANG
+
+
+def set_language(lang):
+    global LANG
+    LANG = "ar" if lang == "ar" else "en"
+    path = language_path()
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(LANG + "\n", encoding="utf-8")
+    except OSError:
+        pass
+    return LANG
+
+
+def ensure_font():
+    """Load the bundled Tajawal files on Windows. Other systems keep a font with Arabic glyphs."""
+    fonts = Path(__file__).resolve().parents[2] / "assets" / "fonts"
+    if os.name != "nt":
+        return "DejaVu Sans"
+    import ctypes
+    gdi = ctypes.windll.gdi32
+    added = False
+    for name in ("Tajawal-Regular.ttf", "Tajawal-Medium.ttf", "Tajawal-Bold.ttf"):
+        path = fonts / name
+        if path.is_file() and gdi.AddFontResourceExW(str(path), 0x10, 0):
+            added = True
+    return "Tajawal" if added else "Segoe UI"

@@ -39,6 +39,26 @@ def parse_hotkey(value: str) -> list[str]:
         raise ValidationError("Put modifiers first and exactly one non-modifier key last, e.g. ctrl+shift+m.")
     return keys
 
+def screen_char(ch):
+    """Characters the CYD Tajawal subset can draw. Keep this matched with firmware deckScreenChar."""
+    o = ord(ch)
+    if 32 <= o <= 126:
+        return True
+    if o in (0x060C, 0x061B, 0x061F, 0x0640):
+        return True
+    if 0x0621 <= o <= 0x063A or 0x0641 <= o <= 0x064A:
+        return True
+    if 0x064B <= o <= 0x0652:
+        return True
+    return 0x0660 <= o <= 0x0669
+
+def screen_text(value, name, limit):
+    chars = list(value) if isinstance(value, str) else None
+    visible = chars and any(not c.isspace() and not 0x064B <= ord(c) <= 0x0652 for c in chars)
+    if chars is None or not visible or len(chars) > limit or any(not screen_char(c) for c in chars):
+        raise ValidationError(f"{name} must be 1–{limit} English or Arabic characters.")
+    return value
+
 def bounded_text(value, name, limit, ascii_only=False, allow_empty=False):
     if not isinstance(value, str) or len(value) > limit or (not allow_empty and not value.strip()):
         raise ValidationError(f"{name} must contain {'0' if allow_empty else '1'}–{limit} characters.")
@@ -103,14 +123,14 @@ def validate_config(config: dict) -> dict:
     if out["active_profile"] not in ids:
         raise ValidationError("The active profile does not exist.")
     for p in profiles:
-        profile = {"id":p["id"], "name":bounded_text(p.get("name"), "Profile name", 18, ascii_only=True), "buttons": []}
+        profile = {"id":p["id"], "name":screen_text(p.get("name"), "Profile name", 18), "buttons": []}
         buttons = p.get("buttons")
         if not isinstance(buttons, list) or len(buttons) != 6:
             raise ValidationError("Each profile must have exactly six buttons.")
         for b in buttons:
             if not isinstance(b, dict):
                 raise ValidationError("Each button must be an object.")
-            btn = {"label":bounded_text(b.get("label"), "Button label", 12, ascii_only=True), "icon":b.get("icon"), "color":b.get("color")}
+            btn = {"label":screen_text(b.get("label"), "Button label", 12), "icon":b.get("icon"), "color":b.get("color")}
             if btn["icon"] not in ICONS:
                 raise ValidationError("Choose a built-in icon.")
             if not isinstance(btn["color"],str) or not re.fullmatch(r"#[0-9a-fA-F]{6}",btn["color"]):
@@ -161,9 +181,9 @@ def default_config():
 def active_profile(config):
     return next(p for p in config["profiles"] if p["id"] == config["active_profile"])
 
-def device_config(config, request_id):
+def device_config(config, request_id, lang="en"):
     p = active_profile(config)
-    return {"type":"config","request":request_id,"protocol":1,"profile":p["id"],"name":p["name"],"brightness":config["brightness"],"buttons":[{k:b[k] for k in ("label","icon","color","bitmap")} for b in p["buttons"]]}
+    return {"type":"config","request":request_id,"protocol":1,"lang":"ar" if lang=="ar" else "en","profile":p["id"],"name":p["name"],"brightness":config["brightness"],"buttons":[{k:b[k] for k in ("label","icon","color","bitmap")} for b in p["buttons"]]}
 
 def config_directory():
     base = Path(os.environ.get("APPDATA", str(Path.home()/".config")))

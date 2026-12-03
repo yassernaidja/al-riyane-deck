@@ -13,7 +13,8 @@ def main():
         print('Build the Windows executable on Windows, or use the included windows-latest GitHub job.',file=sys.stderr);return 1
     out=ROOT/'desktop/dist';work=ROOT/'.build/desktop';spec=ROOT/'.build/spec'
     spec.mkdir(parents=True,exist_ok=True)
-    args=[sys.executable,'-m','PyInstaller','--clean','--noconfirm','--onedir','--windowed','--noupx','--name','AlRiyaneDeck','--paths',str(ROOT/'desktop'),'--distpath',str(out),'--workpath',str(work),'--specpath',str(spec),'--icon',str(ROOT/'desktop/assets/app.ico'),'--add-data',str(ROOT/'desktop/assets')+os.pathsep+'assets','--add-data',str(ROOT/'desktop/deck/icon_data.json')+os.pathsep+'deck',str(ROOT/'desktop/main.py')]
+    version=ROOT/'scripts'/'windows_version.txt'
+    args=[sys.executable,'-m','PyInstaller','--clean','--noconfirm','--onedir','--windowed','--noupx','--name','AlRiyaneDeck','--version-file',str(version),'--paths',str(ROOT/'desktop'),'--distpath',str(out),'--workpath',str(work),'--specpath',str(spec),'--icon',str(ROOT/'desktop/assets/app.ico'),'--add-data',str(ROOT/'desktop/assets')+os.pathsep+'assets','--add-data',str(ROOT/'desktop/deck/icon_data.json')+os.pathsep+'deck',str(ROOT/'desktop/main.py')]
     subprocess.run(args,cwd=ROOT,check=True)
     package=out/'AlRiyaneDeck'
     for file in ['LICENSE','THIRD_PARTY_NOTICES.md','docs/DESKTOP.md']:

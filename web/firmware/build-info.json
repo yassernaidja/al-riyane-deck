@@ -2,31 +2,31 @@
   "product": "al-riyane-deck",
   "ready": true,
   "version": "1.1.0",
-  "source_sha256": "c77022c66d25809fc47d9944d9ec8ebb9f4eda31afb0a2dc58423875de6b8731",
+  "source_sha256": "b99832bc1ec25811364d6d915202adac80e7c84e38d20b9a167b040cc0cf8e69",
   "variants": [
     {
       "id": "cyd-ili9341",
       "manifest": "manifest-cyd-ili9341.json",
       "image": "al-riyane-deck-cyd-ili9341.bin",
-      "sha256": "d6d7866178af4b45462d6041112e0a16b4574e4013ed57b0d7d61f20a1862ca6",
-      "bytes": 397088
+      "sha256": "e35e7153e6292a18f5db6cc88610c663a2c2f1fe3086c45b56ce80c68bc43d73",
+      "bytes": 404608
     },
     {
       "id": "cyd-ili9341-inverted",
       "manifest": "manifest-cyd-ili9341-inverted.json",
       "image": "al-riyane-deck-cyd-ili9341-inverted.bin",
-      "sha256": "b88a9637303c148fcf693e4e6756df3f28e92295e1178af4d2b8800082157e84",
-      "bytes": 397104
+      "sha256": "c9946822d1f0f00e1eb113a7c9ac716ea9711398a2fab6b6b18636ac5dd3673c",
+      "bytes": 404640
     },
     {
       "id": "cyd-st7789",
       "manifest": "manifest-cyd-st7789.json",
       "image": "al-riyane-deck-cyd-st7789.bin",
-      "sha256": "e751cb9199a36e4cf8b62d336ba9263dadf8132eae77f270a915248986311920",
-      "bytes": 397040
+      "sha256": "544ca0d424f104a938f89129dc7a6c6f47fb532c61cc64e01130e36ad437eb9f",
+      "bytes": 404560
     }
   ],
-  "built_at": "2026-12-02T23:32:41.942777+00:00",
+  "built_at": "2026-12-03T11:03:25.842653+00:00",
   "commit": "local-build",
   "hardware_tested": false
 }

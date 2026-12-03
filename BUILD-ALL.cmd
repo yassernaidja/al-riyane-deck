@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title Al-Riyane Deck - Build release packages
+title Al-Riyane Deck - Yasser Naidja - Build release packages
 where py >nul 2>nul
 if not errorlevel 1 (
   py -3 scripts\prepare_installer.py --desktop

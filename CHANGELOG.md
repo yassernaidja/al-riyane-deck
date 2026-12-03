@@ -9,6 +9,10 @@
 - Studio’s Configure action window keeps **Save action** visible when the
   action type is App.
 - Compiled firmware for all three display variants is in `web/firmware/`.
+- Studio and the board can show English or Arabic. English is the default.
+  Windows Studio uses the bundled Tajawal font. Key labels accept either script.
+  Arabic uses a right-to-left Studio layout, and the window scrolls on a short screen.
+- The Studio preview uses the board's 320 × 240 key positions, with the USB side on the left.
 
 ## 1.1.0 — 2026-12-02
 

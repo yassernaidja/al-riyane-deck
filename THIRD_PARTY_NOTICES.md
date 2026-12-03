@@ -53,6 +53,13 @@ available as required by their terms; a link in this overview is not a substitut
 for reviewing and satisfying those obligations. The supplied workflows produce
 build artifacts, not a license-compliance certification or signed release.
 
+## Tajawal
+
+Studio and the generated device font use Tajawal by Boutros International.
+The files in `assets/fonts/` are under the SIL Open Font License. Keep
+`assets/fonts/OFL.txt` with any copy of the font. The board does not contain
+the TTF; `scripts/generate_tajawal_font.py` rasterizes a 1-bit subset.
+
 ## Supplied logo and names
 
 The transparent mark is extracted from the image supplied by the project owner.

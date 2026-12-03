@@ -7,6 +7,7 @@
 #include <esp_system.h>
 #include "assets.h"
 #include "deck_math.h"
+#include "deck_text.h"
 
 #ifndef DECK_VARIANT
 #define DECK_VARIANT "cyd-ili9341"
@@ -37,7 +38,7 @@ DynamicJsonDocument inputDoc(12288);
 bool storageReady=false;
 
 struct Tile {
-  char label[13]="Button";
+  char label[40]="Button";
   char icon[16]="grid";
   char colorText[8]="#5A388C";
   uint32_t color=0x5A388C;
@@ -45,7 +46,8 @@ struct Tile {
   bool custom=false;
 };
 Tile tiles[6];
-char profileId[33]="creator", profileName[19]="Creator studio", bootId[17];
+char profileId[33]="creator", profileName[56]="Creator studio", bootId[17];
+char uiLang[3]="en";
 uint8_t brightness=85;
 uint32_t seq=0,lastHost=0,lastPoll=0;
 bool hostSeen=false,armed=false;
@@ -79,18 +81,30 @@ const uint8_t* builtin(const char* name){
 }
 bool validText(const char* s,size_t maxLen,bool id=false){
   if(!s)return false;size_t len=strlen(s);if(!len||len>maxLen)return false;
-  for(size_t i=0;i<len;++i){unsigned char c=s[i];if(c<32||c>126)return false;if(id&&!isalnum(c)&&c!='_'&&c!='-')return false;}
+  for(size_t i=0;i<len;++i){unsigned char c=s[i];if(c<32||c>126)return false;if(id&&!isalnum(static_cast<unsigned char>(c))&&c!='_'&&c!='-')return false;}
   return true;
 }
+bool uiArabic(){return uiLang[0]=='a';}
+const char* tr(const char* en,const char* ar){return uiArabic()?ar:en;}
 bool drawnOnline=false,drawnArmed=false;
 void drawHeader(){
   tft.fillRect(0,0,320,35,color(SURFACE));tft.setSwapBytes(true);
-  tft.pushImage(4,3,28,28,DeckAssets::logo);
-  tft.setTextColor(TFT_WHITE,color(SURFACE));tft.drawString("AL-RIYANE DECK",38,5,1);
-  tft.setTextColor(color(MUTED),color(SURFACE));tft.drawString(profileName,38,20,1);
+  const char* status=tr(online()?(armed?"ARMED":"PAUSED"):"OFFLINE",online()?(armed?"جاهز":"متوقف"):"غير متصل");
   uint32_t led=online()?(armed?0x73D6AC:0xF1BC68):MUTED;
-  tft.fillCircle(237,17,3,color(led));tft.setTextColor(color(led),color(SURFACE));
-  tft.drawString(online()?(armed?"ARMED":"PAUSED"):"OFFLINE",247,13,1);
+  int width=deckMeasure(status);
+  if(uiArabic()){
+    tft.pushImage(288,3,28,28,DeckAssets::logo);
+    deckText(tft,"AL-RIYANE DECK",280,1,TFT_WHITE,2);
+    deckText(tft,profileName,280,17,color(MUTED),2);
+    deckText(tft,status,8,9,color(led),0);
+    tft.fillCircle(16+width,17,3,color(led));
+  }else{
+    tft.pushImage(4,3,28,28,DeckAssets::logo);
+    deckText(tft,"AL-RIYANE DECK",38,1,TFT_WHITE,0);
+    deckText(tft,profileName,38,17,color(MUTED),0);
+    tft.fillCircle(312-width-8,17,3,color(led));
+    deckText(tft,status,312,9,color(led),2);
+  }
   drawnOnline=online();drawnArmed=armed;
 }
 void drawTile(int i,bool down=false){
@@ -101,25 +115,30 @@ void drawTile(int i,bool down=false){
   tft.drawFastHLine(x+10,y+74,76,color(tiles[i].color));
   const uint8_t* bits=tiles[i].custom?tiles[i].bitmap:builtin(tiles[i].icon);
   if(bits)tft.drawBitmap(x+32,y+17,bits,32,32,TFT_WHITE);
-  tft.setTextColor(TFT_WHITE,bg);tft.drawCentreString(tiles[i].label,x+48,y+59,1);
+  deckText(tft,tiles[i].label,x+48,y+58,TFT_WHITE,1);
 }
 void drawDeck(){
   if(calibrating)return;
   tft.fillScreen(color(BACKGROUND));drawHeader();for(int i=0;i<6;++i)drawTile(i);
-  tft.setTextColor(color(MUTED),color(BACKGROUND));tft.drawString("USB SERIAL",10,226,1);tft.drawRightString("TAP / HOLD 0.7s",310,226,1);
+  const char* port=tr("USB SERIAL","منفذ USB");
+  const char* gesture=tr("TAP / HOLD 0.7s","لمسة / تثبيت 0.7ث");
+  deckText(tft,uiArabic()?gesture:port,8,222,color(MUTED),0);
+  deckText(tft,uiArabic()?port:gesture,312,222,color(MUTED),2);
 }
 void setBrightness(){ledcWrite(0,map(brightness,0,100,0,255));}
 
 bool applyConfig(JsonObject obj,bool persist){
   JsonArray arr=obj["buttons"].as<JsonArray>();
   const char* p=obj["profile"],*n=obj["name"];
-  if(!validText(p,32,true)||!validText(n,18)||arr.size()!=6||!obj["brightness"].is<int>())return false;
+  const char* lang=obj["lang"]|"en";
+  if(!validText(p,32,true)||!deckAcceptText(n,18)||arr.size()!=6||!obj["brightness"].is<int>())return false;
+  if(strcmp(lang,"en")&&strcmp(lang,"ar"))return false;
   int bright=obj["brightness"].as<int>();if(bright<15||bright>100)return false;
   Tile staged[6];
   for(int i=0;i<6;++i){
     JsonObject b=arr[i].as<JsonObject>();const char* label=b["label"],*icon=b["icon"],*col=b["color"];
     const char* bitmap=b["bitmap"]|"";
-    if(!validText(label,12)||!validText(icon,15)||!builtin(icon)||!col||strlen(col)!=7||!DeckMath::parseColor(col,staged[i].color))return false;
+    if(!deckAcceptText(label,12)||!validText(icon,15)||!builtin(icon)||!col||strlen(col)!=7||!DeckMath::parseColor(col,staged[i].color))return false;
     if(strlen(bitmap)!=0&&strlen(bitmap)!=256)return false;
     if(strlen(bitmap)==256){
       for(int j=0;j<128;++j){int hi=DeckMath::hexDigit(bitmap[2*j]),lo=DeckMath::hexDigit(bitmap[2*j+1]);if(hi<0||lo<0)return false;staged[i].bitmap[j]=(hi<<4)|lo;}
@@ -128,10 +147,10 @@ bool applyConfig(JsonObject obj,bool persist){
     strlcpy(staged[i].label,label,sizeof(staged[i].label));strlcpy(staged[i].icon,icon,sizeof(staged[i].icon));strlcpy(staged[i].colorText,col,sizeof(staged[i].colorText));
   }
   // Apply only after the entire transaction validates.
-  memcpy(tiles,staged,sizeof(tiles));strlcpy(profileId,p,sizeof(profileId));strlcpy(profileName,n,sizeof(profileName));brightness=bright;
+  memcpy(tiles,staged,sizeof(tiles));strlcpy(profileId,p,sizeof(profileId));strlcpy(profileName,n,sizeof(profileName));strlcpy(uiLang,lang,sizeof(uiLang));brightness=bright;
   pressed=-1;canceled=true;setBrightness();
   if(persist&&storageReady){
-    DynamicJsonDocument saved(6144);saved["profile"]=profileId;saved["name"]=profileName;saved["brightness"]=brightness;
+    DynamicJsonDocument saved(6144);saved["profile"]=profileId;saved["name"]=profileName;saved["brightness"]=brightness;saved["lang"]=uiLang;
     JsonArray buttons=saved.createNestedArray("buttons");
     for(int i=0;i<6;++i){
       JsonObject b=buttons.createNestedObject();b["label"]=tiles[i].label;b["icon"]=tiles[i].icon;b["color"]=tiles[i].colorText;
@@ -144,10 +163,12 @@ bool applyConfig(JsonObject obj,bool persist){
   drawDeck();return true;
 }
 void calibrationScreen(){
-  tft.fillScreen(color(BACKGROUND));tft.setTextColor(TFT_WHITE,color(BACKGROUND));
-  tft.drawCentreString("TOUCH CALIBRATION",160,7,2);
-  tft.setTextColor(color(MUTED),color(BACKGROUND));String label="Press target "+String(calIndex+1)+" / 4";
-  tft.drawCentreString(label,160,104,2);tft.drawCentreString("Hold briefly, then lift.",160,126,1);
+  tft.fillScreen(color(BACKGROUND));
+  deckText(tft,tr("TOUCH CALIBRATION","معايرة اللمس"),160,8,TFT_WHITE,1);
+  char line[48];
+  snprintf(line,sizeof(line),uiArabic()?"اضغط الهدف %d / 4":"Press target %d / 4",calIndex+1);
+  deckText(tft,line,160,96,color(MUTED),1);
+  deckText(tft,tr("Hold briefly, then lift.","اضغط قليلا ثم ارفع"),160,120,color(MUTED),1);
   int x=calTargets[calIndex].x,y=calTargets[calIndex].y;
   tft.drawCircle(x,y,10,color(PINK));tft.drawLine(x-15,y,x+15,y,TFT_WHITE);tft.drawLine(x,y-15,x,y+15,TFT_WHITE);
 }
@@ -170,7 +191,9 @@ void handleCalibration(bool down,TS_Point p){
     DeckMath::Point check=DeckMath::transform(candidate,calRaw[3]);
     float dx=check.x-calTargets[3].x,dy=check.y-calTargets[3].y;
     if(!ok||dx*dx+dy*dy>225){
-      tft.fillScreen(color(BACKGROUND));tft.setTextColor(TFT_WHITE,color(BACKGROUND));tft.drawCentreString("Please try again",160,95,2);tft.drawCentreString("Press the center of each target.",160,125,1);
+      tft.fillScreen(color(BACKGROUND));
+      deckText(tft,tr("Please try again","حاول مرة اخرى"),160,88,TFT_WHITE,1);
+      deckText(tft,tr("Press the center of each target.","اضغط وسط كل هدف"),160,116,color(MUTED),1);
       calRetryAt=now+1800;reply("calibration",nullptr,"retry");return;
     }
     transform=candidate;calibrated=true;calibrating=false;
@@ -249,7 +272,7 @@ void setup(){
   const char* labels[]={"Mic toggle","Record","Play / pause","Browser","Screenshot","Next profile"};
   const char* icons[]={"mic","record","play","browser","camera","grid"};
   const char* colors[]={"#7244A3","#EB4167","#916AB0","#55318D","#B85A90","#3C255F"};
-  for(int i=0;i<6;++i){strlcpy(tiles[i].label,labels[i],13);strlcpy(tiles[i].icon,icons[i],16);strlcpy(tiles[i].colorText,colors[i],8);DeckMath::parseColor(colors[i],tiles[i].color);}
+  for(int i=0;i<6;++i){strlcpy(tiles[i].label,labels[i],sizeof(tiles[i].label));strlcpy(tiles[i].icon,icons[i],sizeof(tiles[i].icon));strlcpy(tiles[i].colorText,colors[i],sizeof(tiles[i].colorText));DeckMath::parseColor(colors[i],tiles[i].color);}
   storageReady=prefs.begin("alriyanedeck",false);
   if(storageReady){
     String saved=prefs.getString("layout","");
