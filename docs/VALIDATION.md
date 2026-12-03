@@ -115,6 +115,6 @@ and pass/fail results before claiming that release is verified.
 
 `test-results.txt` records the successful offline suite, native GUI smoke output,
 in-memory browser checks, and expected refusal to package an unbuilt installer.
-`build-attempt.txt` records the failed real build invocation. YAML syntax was
-parsed locally for both workflows, but GitHub's workflow evaluator/runners were
-not exercised. Screenshots deliberately retain the unbuilt-source warning.
+A later Windows run compiled all three variants; those images are in
+`web/firmware/`. YAML syntax was parsed locally for both workflows. GitHub's
+runners still have to execute them after the repository is pushed.

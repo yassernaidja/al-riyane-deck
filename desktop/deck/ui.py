@@ -44,16 +44,16 @@ def round_rect(canvas,x1,y1,x2,y2,r=12,**kw):
 class ActionDialog(tk.Toplevel):
     def __init__(self,parent,profiles,action=None):
         super().__init__(parent);self.result=None;self.profiles=profiles
-        self.title('Configure action');self.configure(bg=SURFACE);self.geometry('560x460');self.resizable(False,False);self.transient(parent);self.grab_set()
+        self.title('Configure action');self.configure(bg=SURFACE);self.geometry('560x540');self.resizable(False,False);self.transient(parent);self.grab_set()
         self.kind=tk.StringVar(value=(action or {}).get('type','hotkey'))
         label(self,'Configure action',20,bold=True).pack(anchor='w',padx=24,pady=(22,12))
         row=tk.Frame(self,bg=SURFACE);row.pack(fill='x',padx=24)
         label(row,'ACTION TYPE',9,MUTED,bold=True).pack(anchor='w',pady=(0,6))
         cb=ttk.Combobox(row,textvariable=self.kind,values=ACTION_TYPES,state='readonly');cb.pack(fill='x');cb.bind('<<ComboboxSelected>>',lambda e:self.render())
+        footer=tk.Frame(self,bg=SURFACE);footer.pack(side='bottom',fill='x',padx=24,pady=(8,20))
+        button(footer,'Cancel',self.destroy).pack(side='right');button(footer,'Save action',self.save,primary=True).pack(side='right',padx=(0,8))
         self.content=tk.Frame(self,bg=SURFACE);self.content.pack(fill='both',expand=True,padx=24,pady=14)
         self.initial=action or {};self.render()
-        footer=tk.Frame(self,bg=SURFACE);footer.pack(fill='x',padx=24,pady=(0,20))
-        button(footer,'Cancel',self.destroy).pack(side='right');button(footer,'Save action',self.save,primary=True).pack(side='right',padx=8)
         self.bind('<Escape>',lambda e:self.destroy());self.protocol('WM_DELETE_WINDOW',self.destroy)
     def render(self):
         for w in self.content.winfo_children():w.destroy()

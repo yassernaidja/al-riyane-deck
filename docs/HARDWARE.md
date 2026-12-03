@@ -1,14 +1,16 @@
 # Hardware target
 
 The main configuration targets the classic **ESP32-2432S028R CYD**: 4 MB flash,
-ILI9341 display and XPT2046 resistive touch. The screen is used in 320 × 240
-landscape orientation. The short label ESP32-2432S028 does not establish the
+ILI9341 display and XPT2046 resistive touch. Hold the board wide, USB connector
+on the left. The page is 320 × 240. The ILI9341 driver still describes a tall
+240 × 320 panel, so firmware selects that scan and then sets the width and
+height to the real page. The short label ESP32-2432S028 does not establish the
 panel controller or touch type of every seller's revision. Verify those details
 before flashing. References H1/H2/H4 are in [SOURCES.md](SOURCES.md).
 
-**No firmware configuration has been compiled or tested on a physical board in
-this delivery environment.** These are source configurations, not a hardware
-compatibility certification.
+The three images in `web/firmware/` were compiled on Windows. Confirm the wide
+layout, the four calibration targets, and all six keys on your own board before
+treating a build as hardware-verified.
 
 ## Select the correct build
 

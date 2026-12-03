@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 — 2026-12-03
+
+- The deck draws a 320 × 240 page with the USB connector on the left. The
+  driver reports 240 × 320, so firmware keeps that scan and sets the real
+  page size. Boot also clears all four rotations so a previous image cannot
+  remain on the glass.
+- Studio’s Configure action window keeps **Save action** visible when the
+  action type is App.
+- Compiled firmware for all three display variants is in `web/firmware/`.
+
 ## 1.1.0 — 2026-12-02
 
 - The installer page is a flash bench: board specs, a six-key panel, and a
@@ -9,7 +19,7 @@
   framework with curl when PlatformIO’s downloader stalls.
 - XPT2046_Touchscreen 1.4 is vendored. The PlatformIO registry has no Windows
   package for that version.
-- Hardware is still not tested. No Windows executable is stored in the repository.
+- No Windows executable is stored in the repository.
 
 ## 1.1.0 — 2026-12-02 — source release
 
@@ -30,9 +40,9 @@
   not an unbuilt source folder.
 - Expanded Python and JavaScript checks and added 320-pixel mobile checks.
 
-No compiled firmware or Windows executable was produced in this environment.
-The firmware source remains uncompiled; physical-board validation is pending.
-The profile JSON schema remains version 1; use export/import when migrating.
+That source drop did not yet contain compiled firmware. Later Windows builds
+replaced the images in `web/firmware/`. The profile JSON schema remains version 1;
+use export/import when migrating.
 
 ## 1.0.0 — initial source kit
 

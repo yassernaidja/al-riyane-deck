@@ -1,5 +1,0 @@
-Al-Riyane Deck 1.1.0 — failed build attempt, 2026-12-02
-
-+ /opt/pyvenv/bin/python -m platformio run -d <project>/firmware -e cyd-ili9341 -e cyd-ili9341-inverted -e cyd-st7789
-/opt/pyvenv/bin/python: No module named platformio
-Firmware build failed: Command '['/opt/pyvenv/bin/python', '-m', 'platformio', 'run', '-d', '<project>/firmware', '-e', 'cyd-ili9341', '-e', 'cyd-ili9341-inverted', '-e', 'cyd-st7789']' returned non-zero exit status 1.

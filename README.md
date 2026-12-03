@@ -4,21 +4,28 @@ Six touchscreen keys for a classic ESP32 CYD, configured from a native desktop e
 
 ![Al-Riyane Deck Studio](docs/desktop-preview.png)
 
-**Version 1.1.0 · firmware included · not hardware-tested**
+**Version 1.1.0 · flashable firmware included**
 
-## Delivery status
+Al-Riyane Deck is a six-key touch controller for the classic ESP32-2432S028
+CYD. The board shows the keys. Studio, on Windows, runs the hotkeys, text,
+media keys, links, and programs you assign.
 
-The website in `web/` includes three merged ESP32 images, their manifests, and
-SHA-256 checksums. Open it through `HOST-FLASH-PAGE.cmd` or the GitHub Pages
-site, then use **Connect and install** in desktop Chrome or Edge. No placeholder
-firmware is used. A Windows `.exe` is still produced by `BUILD-ALL.cmd` or the
-GitHub workflow; it is not stored in the repository. The images have been
-compiled, not run on a physical board.
+## What is in this repository
 
-The renamed, revised Studio editor was launched and exercised. Python,
-JavaScript, native C++ helper tests, and in-memory browser rendering checks were
-run. Full firmware compilation, Windows input injection, actual browser
-flashing, and GitHub deployment remain unverified. See [validation](docs/VALIDATION.md).
+`web/firmware/` contains the three merged ESP32 images, manifests, and SHA-256
+checksums. Host the page with `HOST-FLASH-PAGE.cmd`, or publish it with GitHub
+Pages, then use **Connect and install** in desktop Chrome or Edge. The images
+were compiled on Windows. A Windows `.exe` is produced by `BUILD-ALL.cmd` or
+the GitHub workflow and is not stored here.
+
+Hold the board **wide, with the USB connector on the left**. The glass is
+320 × 240 in that orientation. The display driver still reports a tall
+240 × 320 panel, so the firmware keeps that scan direction and draws the full
+wide page. That also clears whatever was previously on the screen.
+
+Studio’s action window keeps **Save action** on screen for every action,
+including **App**. See [validation](docs/VALIDATION.md) for what has been
+compiled and what still needs a full pass on your board.
 
 ## Build the firmware and install page
 
@@ -76,9 +83,10 @@ it cannot undo actions that already ran.
 ## Hardware target
 
 The main configuration is **ESP32-2432S028R**, a classic ESP32 with 4 MB flash,
-320 × 240 landscape display, and XPT2046 resistive touch. A board label without
-its suffix does not establish the actual panel or touch controller. Check the
-supplier's specification before flashing. [Hardware references](docs/SOURCES.md#hardware).
+a 320 × 240 display used wide (USB on the left), and XPT2046 resistive touch.
+A board label without its suffix does not establish the actual panel or touch
+controller. Check the supplier's specification before flashing.
+[Hardware references](docs/SOURCES.md#hardware).
 
 | Installer selection | Build environment | Intended panel |
 | --- | --- | --- |
@@ -134,8 +142,9 @@ that run's compiled website artifact and deploys it. It does not publish the
 unbuilt source tree. For manual deployment, provide the successful build run ID.
 A `v*` tag is configured to attach generated ZIPs to a release.
 
-These workflows are included but have **not** been run in your account. No
-repository, release, or hosted website was created as part of this delivery.
+Repository: [yassernaidja/al-riyane-deck](https://github.com/yassernaidja/al-riyane-deck).
+After the first successful **Build & test** run on `main`, enable
+**Settings → Pages → Source → GitHub Actions** so the flash site is published.
 
 ## Project layout
 

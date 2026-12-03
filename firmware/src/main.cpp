@@ -16,7 +16,20 @@ constexpr uint32_t BACKGROUND=0x111114, SURFACE=0x19191E, PINK=0xE0465F, MUTED=0
 constexpr int TOUCH_CS=33, TOUCH_IRQ=36, TOUCH_CLK=25, TOUCH_MOSI=32, TOUCH_MISO=39;
 constexpr size_t LINE_LIMIT=8192;
 constexpr uint32_t HOLD_MS=700, LINK_TIMEOUT=3500;
-TFT_eSPI tft;
+// This glass is wide, 320×240, with the USB connector on the left. Its native
+// scan already runs left to right in rotation 0, but the driver still reports
+// 240×320, so a normal landscape draw stops 80 columns short and the previous
+// firmware stays visible on the right.
+class DeckPanel : public TFT_eSPI {
+public:
+  void beginWide(){
+    init();
+    for(uint8_t r=0;r<4;++r){setRotation(r);fillScreen(TFT_BLACK);}
+    setRotation(0);
+    _width=320;_height=240;resetViewport();fillScreen(TFT_BLACK);
+  }
+};
+DeckPanel tft;
 SPIClass touchBus(VSPI);
 XPT2046_Touchscreen touch(TOUCH_CS,TOUCH_IRQ);
 Preferences prefs;
@@ -34,7 +47,7 @@ struct Tile {
 Tile tiles[6];
 char profileId[33]="creator", profileName[19]="Creator studio", bootId[17];
 uint8_t brightness=85;
-uint32_t seq=0,lastHost=0,lastPoll=0,lastHeader=0;
+uint32_t seq=0,lastHost=0,lastPoll=0;
 bool hostSeen=false,armed=false;
 char lineBuffer[LINE_LIMIT+1];size_t lineLength=0;bool droppingLine=false;
 DeckMath::Affine transform;
@@ -69,16 +82,7 @@ bool validText(const char* s,size_t maxLen,bool id=false){
   for(size_t i=0;i<len;++i){unsigned char c=s[i];if(c<32||c>126)return false;if(id&&!isalnum(c)&&c!='_'&&c!='-')return false;}
   return true;
 }
-void drawTile(int i,bool down=false){
-  int x=8+(i%3)*104,y=44+(i/3)*89;
-  uint16_t bg=color(tinted(tiles[i].color,down?0.50f:0.14f));
-  tft.fillRoundRect(x,y,96,79,5,bg);
-  tft.drawRoundRect(x,y,96,79,5,color(down?0xAC85CE:0x343139));
-  tft.drawFastHLine(x+10,y+74,76,color(tiles[i].color));
-  const uint8_t* bits=tiles[i].custom?tiles[i].bitmap:builtin(tiles[i].icon);
-  if(bits)tft.drawBitmap(x+32,y+17,bits,32,32,TFT_WHITE);
-  tft.setTextColor(TFT_WHITE,bg);tft.drawCentreString(tiles[i].label,x+48,y+59,1);
-}
+bool drawnOnline=false,drawnArmed=false;
 void drawHeader(){
   tft.fillRect(0,0,320,35,color(SURFACE));tft.setSwapBytes(true);
   tft.pushImage(4,3,28,28,DeckAssets::logo);
@@ -87,6 +91,17 @@ void drawHeader(){
   uint32_t led=online()?(armed?0x73D6AC:0xF1BC68):MUTED;
   tft.fillCircle(237,17,3,color(led));tft.setTextColor(color(led),color(SURFACE));
   tft.drawString(online()?(armed?"ARMED":"PAUSED"):"OFFLINE",247,13,1);
+  drawnOnline=online();drawnArmed=armed;
+}
+void drawTile(int i,bool down=false){
+  int x,y;DeckMath::keyRect(i,x,y);
+  uint16_t bg=color(tinted(tiles[i].color,down?0.50f:0.14f));
+  tft.fillRoundRect(x,y,96,79,5,bg);
+  tft.drawRoundRect(x,y,96,79,5,color(down?0xAC85CE:0x343139));
+  tft.drawFastHLine(x+10,y+74,76,color(tiles[i].color));
+  const uint8_t* bits=tiles[i].custom?tiles[i].bitmap:builtin(tiles[i].icon);
+  if(bits)tft.drawBitmap(x+32,y+17,bits,32,32,TFT_WHITE);
+  tft.setTextColor(TFT_WHITE,bg);tft.drawCentreString(tiles[i].label,x+48,y+59,1);
 }
 void drawDeck(){
   if(calibrating)return;
@@ -161,7 +176,7 @@ void handleCalibration(bool down,TS_Point p){
     transform=candidate;calibrated=true;calibrating=false;
     if(storageReady){
       if(prefs.putBytes("cal",&transform,sizeof(transform))!=sizeof(transform))reply("warning",nullptr,"Calibration could not be saved.");
-      else prefs.putUInt("calVersion",1);
+      else prefs.putUInt("calVersion",3);
     }
     drawDeck();reply("calibration",nullptr,"complete");
   }
@@ -228,7 +243,7 @@ void setup(){
   const int ledPins[]={4,16,17};
   for(int pin:ledPins){pinMode(pin,OUTPUT);digitalWrite(pin,HIGH);}
   pinMode(0,INPUT_PULLUP);
-  tft.init();tft.setRotation(1);
+  tft.beginWide();
   ledcSetup(0,12000,8);ledcAttachPin(21,0);setBrightness();
   touchBus.begin(TOUCH_CLK,TOUCH_MISO,TOUCH_MOSI,TOUCH_CS);touch.begin(touchBus);touch.setRotation(0);
   const char* labels[]={"Mic toggle","Record","Play / pause","Browser","Screenshot","Next profile"};
@@ -239,7 +254,7 @@ void setup(){
   if(storageReady){
     String saved=prefs.getString("layout","");
     if(saved.length()&&saved.length()<6144&&!deserializeJson(inputDoc,saved))applyConfig(inputDoc.as<JsonObject>(),false);
-    if(prefs.getUInt("calVersion",0)==1&&prefs.getBytesLength("cal")==sizeof(transform)){
+    if(prefs.getUInt("calVersion",0)==3&&prefs.getBytesLength("cal")==sizeof(transform)){
       prefs.getBytes("cal",&transform,sizeof(transform));
       calibrated=std::isfinite(transform.a)&&std::isfinite(transform.b)&&std::isfinite(transform.c)&&std::isfinite(transform.d)&&std::isfinite(transform.e)&&std::isfinite(transform.f)
         &&fabsf(transform.a*transform.e-transform.b*transform.d)>0.00001f;
@@ -251,7 +266,7 @@ void setup(){
 void loop(){
   readSerial();pollTouch();uint32_t now=millis();
   if(!online())armed=false;
-  if(!calibrating&&uint32_t(now-lastHeader)>500){drawHeader();lastHeader=now;}
+  if(!calibrating&&(online()!=drawnOnline||armed!=drawnArmed))drawHeader();
   if(digitalRead(0)==LOW){
     if(!bootDown)bootDown=now;
     if(!bootHandled&&uint32_t(now-bootDown)>1800){bootHandled=true;beginCalibration();}

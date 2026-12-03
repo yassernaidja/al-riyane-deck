@@ -1,49 +1,21 @@
-AL-RIYANE DECK 1.1.0 — START HERE
-================================
+AL-RIYANE DECK 1.1.0
+====================
 
-DELIVERY STATUS
-This is a source release, not a flash-ready release.
-No compiled ESP32 .bin or Windows .exe is included. The delivery environment
-could not download the compiler. The web page correctly refuses installation
-until a real firmware build exists. No fake or unrelated binary is included.
+Six touchscreen keys for a classic ESP32-2432S028 CYD. Studio on Windows
+runs the actions you assign.
 
-BUILD FIRMWARE + THE COMPLETE WEB INSTALLER
-1. On Windows, install Python 3.11+ with Tcl/Tk (Python 3.12 is used in CI).
-2. Extract this folder. Double-click BUILD-FIRMWARE.cmd.
-   First-time downloads need internet. The script stops on any build error.
-3. On successful completion, the local flash page opens and this file exists:
-   dist/Al-Riyane-Deck-Web-Server.zip
-4. For your own server, upload ALL CONTENTS of that generated ZIP over HTTPS.
-   Do not upload this unbuilt source web/ folder instead.
+FLASH
+1. Install Python 3.11 or newer with Tcl/Tk.
+2. Double-click HOST-FLASH-PAGE.cmd, or BUILD-FIRMWARE.cmd if you changed
+   firmware source. Open the page in desktop Chrome or Edge.
+3. Choose the board variant, connect, and install.
+4. Hold the board wide, USB connector on the left. Press the center of each
+   calibration target.
 
-Cross-platform equivalent: python scripts/prepare_installer.py --serve
-Build log: .build/prepare-installer.log
-The builder compiles source; it does not automatically flash your board.
+STUDIO
+Double-click START-STUDIO.cmd. Close the browser serial port first.
+Connect, review every key, Save & sync, then Arm.
+For an App action, browse to the .exe and press Save action.
 
-RUN STUDIO
-Double-click START-STUDIO.cmd. Python/Tk is required; pip packages are not.
-Computer actions target Windows 10/11. Keep Studio open while using your deck.
-To build a portable Windows .exe as well, run BUILD-ALL.cmd on Windows.
-
-YOUR BOARD
-Main target: classic ESP32-2432S028R, 4 MB, ILI9341, XPT2046 resistive touch.
-Separate configurations: ILI9341 inverted colors; CYD2USB ST7789/BGR.
-Verify your panel/controller. A matching number alone is not a hardware test.
-These are not ESP32-S3 or capacitive-touch builds. See docs/HARDWARE.md.
-
-FLASH + CONNECT
-Close Studio and serial monitors before flashing; use a USB data cable.
-Use a supported desktop browser on HTTPS or localhost.
-After flashing: calibrate the four targets, close the browser serial connection,
-open Studio, select COM port, Connect, review actions, Save & sync, then Arm.
-Mic/record samples are shortcuts you must configure in the target application.
-STOP / Ctrl+Alt+F12 cancels pending actions; it cannot undo completed ones.
-
-GITHUB ALTERNATIVE
-Upload this folder's contents, including .github, to your repository root.
-Run Actions > Build & test. After success, download web-server and windows-app.
-For Pages, select Settings > Pages > GitHub Actions. Successful main/master
-builds trigger deployment of the compiled website artifact, not source.
-No workflow has been run in your account as part of this delivery.
-
-Read README.md, docs/WEB-DEPLOYMENT.md and docs/VALIDATION.md for details.
+The full description is README.md. Hardware notes are docs/HARDWARE.md.
+Studio notes are docs/DESKTOP.md.

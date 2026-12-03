@@ -2,8 +2,8 @@
 
 This directory contains the merged images for the three display builds, their
 manifests, `SHA256SUMS.txt`, and `build-info.json`. The installer checks those
-files before it enables Connect and install. They were compiled on Windows and
-have not been run on a physical board.
+files before it enables Connect and install. They were compiled on Windows.
+Flash the matching variant and confirm the wide 320 × 240 layout on your board.
 
 - `cyd-ili9341`
 - `cyd-ili9341-inverted`

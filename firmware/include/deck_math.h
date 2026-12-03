@@ -21,9 +21,15 @@ inline bool solve(const Point raw[3], const Point dst[3], Affine& out) {
   coef(dst[0].y,dst[1].y,dst[2].y,out.d,out.e,out.f);
   return std::isfinite(out.a)&&std::isfinite(out.b)&&std::isfinite(out.c)&&std::isfinite(out.d)&&std::isfinite(out.e)&&std::isfinite(out.f);
 }
+// Landscape 320×240 page, USB connector on the left.
+inline void keyRect(int i, int& left, int& top) {
+  left = 8 + (i % 3) * 104;
+  top = 44 + (i / 3) * 89;
+}
 inline int hitTest(int x,int y) {
   for(int i=0;i<6;++i) {
-    int left=8+(i%3)*104, top=44+(i/3)*89;
+    int left, top;
+    keyRect(i, left, top);
     if(x>=left&&x<left+96&&y>=top&&y<top+79)return i;
   }
   return -1;

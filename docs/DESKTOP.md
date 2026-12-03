@@ -32,7 +32,7 @@ Choose **Tap** or **Hold · 0.7s** and build its sequence using Add, Edit, move 
 | Text | Up to 2,000 Unicode characters per action, typed into the focused application. Newlines send Enter. The system clipboard is not replaced. |
 | Media | `play_pause`, `next`, `previous`, `volume_up`, `volume_down`, or `mute`. |
 | URL | A full HTTP(S) URL, opened by the default browser. Embedded credentials and other URL schemes are rejected. |
-| App | Full local path to a Windows `.exe`, plus an optional JSON string array of arguments. No shell is automatically invoked. Scripts are not accepted as the executable path. |
+| App | Full local path to a Windows `.exe`, plus an optional JSON string array of arguments. Use **Browse .exe**, then **Save action**. No shell is automatically invoked. Scripts are not accepted as the executable path. |
 | Delay | Integer milliseconds from 0 to 10,000. Combined delays in one sequence cannot exceed 30,000 ms. |
 | Profile | Switch to another profile. It must be the last sequence action. The companion syncs the new visual layout before re-arming; a user stop cancels the pending re-arm. |
 
